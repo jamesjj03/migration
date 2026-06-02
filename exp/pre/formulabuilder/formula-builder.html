@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Formula Lab Builder</title>
+
+<style>
+:root{
+  --bg:#f6f5f1;
+  --surface:#ffffff;
+  --surface-2:#f9faf7;
+  --ink:#171717;
+  --muted:#6f716c;
+  --line:#deded7;
+  --line-strong:#c8cac1;
+  --red:#de3151;
+  --orange:#e87918;
+  --yellow:#d7a900;
+  --teal:#0f9f93;
+  --blue:#2563eb;
+  --violet:#7c3aed;
+  --green:#15803d;
+  --amber:#b45309;
+  --shadow:0 18px 55px rgba(24,25,22,.11);
+  --radius:8px;
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.3) 260px,transparent 460px),
+    linear-gradient(135deg,#f7f3eb 0%,#eef5f3 52%,#f4f0f8 100%);
+}
+
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(23,23,23,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(23,23,23,.045) 1px,transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.68),transparent 78%);
+}
+
+button,input,select,textarea{font:inherit}
+
+button{
+  border:1px solid transparent;
+  border-radius:var(--radius);
+  padding:11px 13px;
+  font-weight:800;
+  cursor:pointer;
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease;
+}
+
+button:hover{transform:translateY(-1px)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid rgba(37,99,235,.2);
+  outline-offset:2px;
+}
+
+.primary{
+  background:#171717;
+  color:white;
+  box-shadow:0 14px 30px rgba(23,23,23,.16);
+}
+
+.accent{background:var(--blue);color:white}
+.danger{background:#fff0f3;color:#b91c3b;border-color:#ffd6df}
+.light{background:rgba(255,255,255,.82);color:#171717;border-color:var(--line)}
+.ghost{background:transparent;color:#171717;border-color:var(--line)}
+.tiny{padding:8px 9px;font-size:12px}
+
+.wrap{
+  width:min(1500px,94vw);
+  margin:0 auto;
+  padding:18px 0 48px;
+  position:relative;
+}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  margin-bottom:16px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+}
+
+.logoMark{
+  width:38px;
+  height:38px;
+  border-radius:9px;
+  background:
+    linear-gradient(135deg,var(--red),var(--orange) 38%,var(--teal) 72%,var(--blue));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 12px 28px rgba(37,99,235,.18);
+}
+
+.brandText{
+  display:grid;
+  gap:2px;
+}
+
+.brandText strong{
+  font-size:18px;
+  letter-spacing:-.02em;
+}
+
+.brandText span{
+  color:var(--muted);
+  font-size:12px;
+  font-weight:700;
+}
+
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+}
+
+.hero{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:24px;
+  padding:12px 0 20px;
+}
+
+h1,h2,h3,p{margin:0}
+
+h1{
+  max-width:780px;
+  font-size:clamp(34px,5vw,60px);
+  line-height:.96;
+  letter-spacing:0;
+}
+
+.hero p{
+  max-width:560px;
+  margin-top:12px;
+  color:#555953;
+  font-size:16px;
+  line-height:1.55;
+}
+
+.statusStrip{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(120px,1fr));
+  gap:10px;
+  min-width:min(540px,100%);
+}
+
+.statusChip{
+  background:rgba(255,255,255,.78);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:12px;
+  box-shadow:0 12px 28px rgba(23,23,23,.06);
+}
+
+.statusChip small{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  margin-bottom:6px;
+}
+
+.statusChip b{font-size:18px}
+
+.app{
+  display:grid;
+  grid-template-columns:360px minmax(440px,1fr) 380px;
+  gap:14px;
+  align-items:start;
+}
+
+.panel{
+  background:rgba(255,255,255,.83);
+  border:1px solid var(--line);
+  border-radius:12px;
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(18px);
+  overflow:hidden;
+}
+
+.panelHead{
+  padding:17px 18px 14px;
+  border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.6);
+}
+
+h2{
+  font-size:22px;
+  letter-spacing:0;
+}
+
+h3{
+  font-size:15px;
+  letter-spacing:0;
+  margin-bottom:10px;
+}
+
+.help{
+  margin-top:6px;
+  color:var(--muted);
+  line-height:1.42;
+  font-size:13px;
+}
+
+.panelBody{padding:16px}
+
+input,select,textarea{
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:11px 12px;
+  background:rgba(255,255,255,.84);
+  color:var(--ink);
+}
+
+textarea{min-height:104px;resize:vertical}
+
+.controlGrid{
+  display:grid;
+  grid-template-columns:1fr 120px;
+  gap:9px;
+  margin-bottom:12px;
+}
+
+.tabs{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin:12px 0;
+}
+
+.tab{
+  padding:8px 10px;
+  border-radius:999px;
+  background:#fff;
+  border:1px solid var(--line);
+  font-size:12px;
+  font-weight:850;
+}
+
+.tab.active{
+  background:#171717;
+  color:white;
+}
+
+.ingredientList{
+  display:grid;
+  gap:10px;
+  max-height:720px;
+  overflow:auto;
+  padding-right:4px;
+}
+
+.ingredient,.formulaItem,.warning,.summaryBox{
+  background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,255,255,.72));
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+}
+
+.ingredient{padding:13px}
+
+.ingTop,.formulaTop,.rangeLine,.signalTop,.rowBetween{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:10px;
+}
+
+.ingName{
+  font-weight:900;
+  letter-spacing:0;
+}
+
+.badge,.tag,.doseFlag{
+  display:inline-flex;
+  align-items:center;
+  border-radius:999px;
+  padding:5px 8px;
+  font-size:11px;
+  font-weight:850;
+  white-space:nowrap;
+}
+
+.badge{background:#edf2ff;color:#1d4ed8}
+.tag{background:#f2f2ee;color:#4d504a}
+.doseFlag.good{background:#e8f8ee;color:#166534}
+.doseFlag.low{background:#fff7dc;color:#92400e}
+.doseFlag.high{background:#ffe9ee;color:#b91c3b}
+
+.ingDesc{
+  margin:7px 0 10px;
+  color:#5f625d;
+  font-size:13px;
+  line-height:1.4;
+}
+
+.meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-bottom:11px;
+}
+
+.addRow{
+  display:grid;
+  grid-template-columns:1fr 64px 70px;
+  gap:7px;
+  align-items:center;
+}
+
+.centerPanel{
+  position:sticky;
+  top:12px;
+}
+
+.builderTools{
+  display:grid;
+  grid-template-columns:1.4fr .8fr .8fr;
+  gap:10px;
+  margin-bottom:14px;
+}
+
+.builderTools label,.fieldLabel{
+  display:grid;
+  gap:6px;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:850;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+}
+
+.tankWrap{
+  display:grid;
+  grid-template-columns:128px 1fr;
+  gap:18px;
+  align-items:center;
+  margin:4px 0 14px;
+}
+
+.tank{
+  width:128px;
+  height:256px;
+  border-radius:34px;
+  border:3px solid #171717;
+  background:#fff;
+  position:relative;
+  overflow:hidden;
+  box-shadow:inset 0 0 0 8px rgba(23,23,23,.035),0 14px 34px rgba(23,23,23,.12);
+}
+
+.fill{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:0%;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.32),transparent 34%),
+    linear-gradient(135deg,var(--red),var(--orange) 38%,var(--teal) 74%,var(--blue));
+  transition:height .28s ease;
+}
+
+.fill:before{
+  content:"";
+  position:absolute;
+  top:-10px;
+  left:-10%;
+  width:120%;
+  height:22px;
+  background:rgba(255,255,255,.4);
+  border-radius:50%;
+}
+
+.tankLabel{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  z-index:2;
+  font-weight:900;
+  font-size:21px;
+  color:#111;
+  text-shadow:0 1px 0 rgba(255,255,255,.55);
+}
+
+.bigStats{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+
+.stat{
+  background:rgba(255,255,255,.74);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:13px;
+  min-height:78px;
+}
+
+.stat small{
+  display:block;
+  color:var(--muted);
+  font-weight:850;
+  margin-bottom:6px;
+}
+
+.stat b{
+  font-size:23px;
+  letter-spacing:0;
+}
+
+.formulaList{
+  display:grid;
+  gap:10px;
+  margin-top:12px;
+}
+
+.formulaItem{padding:13px}
+.formulaTop{align-items:center;margin-bottom:9px}
+.formulaTop b{letter-spacing:0}
+
+.amountRow{
+  display:grid;
+  grid-template-columns:1fr 78px 34px;
+  gap:8px;
+  align-items:center;
+}
+
+.amountRow input{padding:9px}
+
+.rangeLine{
+  align-items:center;
+  margin-top:8px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.35;
+}
+
+.mixGrid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+
+.summaryBox{padding:12px}
+.summaryBox b{display:block;margin-bottom:5px}
+.summaryBox span{color:var(--muted);font-size:13px;line-height:1.4}
+
+.signal{margin-top:11px}
+.signalTop{font-size:13px;font-weight:850;margin-bottom:6px}
+
+.bar{
+  height:11px;
+  background:rgba(23,23,23,.08);
+  border-radius:999px;
+  overflow:hidden;
+  position:relative;
+}
+
+.bar i{
+  display:block;
+  height:100%;
+  width:0%;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--red),var(--orange),var(--teal),var(--blue));
+  transition:width .22s ease;
+}
+
+.targetMarker{
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:2px;
+  background:#171717;
+  opacity:.55;
+}
+
+.warnings{
+  display:grid;
+  gap:8px;
+}
+
+.warning{
+  padding:11px;
+  color:#60461b;
+  background:#fff7df;
+  font-size:13px;
+  font-weight:750;
+  line-height:1.35;
+}
+
+.warning.good{background:#eafff3;color:#12653c}
+.warning.danger{background:#fff0f3;color:#9f1239}
+
+.noteBox{margin-top:16px}
+
+.fileLabel{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:var(--radius);
+  padding:11px 13px;
+  font-weight:850;
+  background:#171717;
+  color:white;
+  cursor:pointer;
+}
+
+.fileLabel input{display:none}
+
+details{
+  margin-top:16px;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:rgba(255,255,255,.6);
+  padding:12px;
+}
+
+summary{font-weight:900;cursor:pointer}
+
+pre{
+  overflow:auto;
+  max-height:340px;
+  white-space:pre-wrap;
+  font-size:12px;
+  line-height:1.45;
+}
+
+@media(max-width:1180px){
+  .hero{display:block}
+  .statusStrip{margin-top:14px}
+  .app{grid-template-columns:1fr}
+  .centerPanel{position:static}
+  .ingredientList{max-height:none}
+}
+
+@media(max-width:720px){
+  .topbar,.actions{align-items:stretch}
+  .topbar,.hero{display:grid}
+  .statusStrip,.builderTools,.bigStats,.mixGrid{grid-template-columns:1fr}
+  .tankWrap{grid-template-columns:1fr}
+  .tank{margin:auto}
+  .controlGrid,.addRow{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logoMark" aria-hidden="true"></div>
+      <div class="brandText">
+        <strong>Formula Lab Builder</strong>
+        <span>Internal formula cockpit</span>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="light" id="newFormula">New</button>
+      <button class="ghost" id="copyExport">Copy JSON</button>
+      <button class="primary" id="exportFormula">Export</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Build a pre-workout formula that survives the numbers.</h1>
+      <p>Pick ingredients, adjust dose, watch scoop load and cost, compare signal fit, and package a cleaner brief for manufacturer review.</p>
+    </div>
+    <div class="statusStrip" aria-label="Formula status">
+      <div class="statusChip"><small>Readiness</small><b id="readiness">Draft</b></div>
+      <div class="statusChip"><small>Dose checks</small><b id="doseStatus">0</b></div>
+      <div class="statusChip"><small>Survey fit</small><b id="surveyFit">No survey</b></div>
+      <div class="statusChip"><small>Margin cue</small><b id="marginCue">Set price</b></div>
+    </div>
+  </section>
+
+  <div class="app">
+    <aside class="panel">
+      <div class="panelHead">
+        <h2>Ingredient Library</h2>
+        <p class="help">Ranges are planning references. Final dosage, safety, labeling, claims, and manufacturing need qualified review.</p>
+      </div>
+      <div class="panelBody">
+        <div class="controlGrid">
+          <input id="search" placeholder="Search ingredients, tags, effects..." aria-label="Search ingredients">
+          <select id="sortMode" aria-label="Sort ingredients">
+            <option value="category">Category</option>
+            <option value="name">Name</option>
+            <option value="cost">Lowest cost</option>
+            <option value="load">Lowest load</option>
+          </select>
+        </div>
+        <div class="tabs" id="tabs"></div>
+        <div class="ingredientList" id="ingredientList"></div>
+      </div>
+    </aside>
+
+    <main class="panel centerPanel">
+      <div class="panelHead">
+        <h2>Current Formula</h2>
+        <p class="help">The scoop tank, dose checks, and cost estimate update as you tune each ingredient.</p>
+      </div>
+
+      <div class="panelBody">
+        <div class="builderTools">
+          <label>Formula name<input id="formulaName" value="Clean Pre v1"></label>
+          <label>Target scoop (g)<input id="targetScoop" type="number" value="18" min="5" max="40" step="1"></label>
+          <label>Retail per serving<input id="retailPrice" type="number" value="2.50" min="0" step="0.05"></label>
+        </div>
+
+        <div class="tankWrap">
+          <div class="tank" aria-label="Scoop fill estimate">
+            <div class="fill" id="fill"></div>
+            <div class="tankLabel" id="tankLabel">0%</div>
+          </div>
+
+          <div class="bigStats">
+            <div class="stat"><small>Total per serving</small><b id="totalGrams">0g</b></div>
+            <div class="stat"><small>Ingredient cost</small><b id="costServing">$0.00</b></div>
+            <div class="stat"><small>30-serving cost</small><b id="costTub">$0.00</b></div>
+            <div class="stat"><small>Gross margin cue</small><b id="grossMargin">0%</b></div>
+          </div>
+        </div>
+
+        <div class="formulaList" id="formulaList"></div>
+      </div>
+    </main>
+
+    <aside class="panel">
+      <div class="panelHead">
+        <h2>Formula Output</h2>
+        <p class="help">Signal match, category balance, warnings, and manufacturer notes.</p>
+      </div>
+      <div class="panelBody">
+        <h3>Signal Match</h3>
+        <div id="signals"></div>
+
+        <h3 style="margin-top:20px">Category Balance</h3>
+        <div class="mixGrid" id="categoryMix"></div>
+
+        <h3 style="margin-top:20px">Warnings</h3>
+        <div class="warnings" id="warnings"></div>
+
+        <div class="noteBox">
+          <h3>Manufacturer Notes</h3>
+          <textarea id="notes" placeholder="Flavor target, texture notes, questions for manufacturer, sample requests..."></textarea>
+        </div>
+
+        <div class="actions" style="margin-top:12px">
+          <label class="fileLabel">
+            Import Survey JSON
+            <input type="file" id="surveyImport" accept=".json,application/json">
+          </label>
+          <button class="accent" id="saveLocal">Save</button>
+          <button class="light" id="loadLocal">Load</button>
+        </div>
+
+        <details>
+          <summary>Raw Export Preview</summary>
+          <pre id="preview">{}</pre>
+        </details>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+const ingredients = [
+  {name:"L-Citrulline",cat:"Pump",range:"4-8g",cost:0.055,score:{pump:9},desc:"Classic nitric oxide pump ingredient. Big powder load but useful.",tags:["stim-free","pump","powder load"]},
+  {name:"Citrulline Malate",cat:"Pump",range:"6-10g",cost:0.045,score:{pump:8,endurance:4},desc:"Citrulline plus malate. Common in pre-workouts.",tags:["stim-free","pump","tart"]},
+  {name:"GlycerPump / Glycerol",cat:"Pump",range:"1-3g",cost:0.09,score:{pump:7,hydration:6},desc:"Cell volumization and pump feel. Can clump if moisture gets in.",tags:["pump","clump risk","expensive"]},
+  {name:"Beet Root Powder",cat:"Pump",range:"1-3g",cost:0.035,score:{pump:4,endurance:5},desc:"Nitrate-adjacent natural performance ingredient. Flavor and color impact.",tags:["natural","earthy taste"]},
+  {name:"Agmatine Sulfate",cat:"Pump",range:"500-1000mg",cost:0.12,score:{pump:5},desc:"Often used in pump formulas. Needs review for fit and claims.",tags:["pump","review"]},
+
+  {name:"L-Tyrosine",cat:"Focus",range:"500-2000mg",cost:0.055,score:{focus:8,mood:4},desc:"Focus and stress-support staple. Good clean pre candidate.",tags:["focus","stim-free"]},
+  {name:"Alpha-GPC",cat:"Focus",range:"300-600mg",cost:0.28,score:{focus:8},desc:"Choline source. Popular but expensive.",tags:["focus","expensive"]},
+  {name:"Lion's Mane",cat:"Focus",range:"500-1000mg",cost:0.16,score:{focus:4},desc:"Mushroom/nootropic angle. Better for brand story than acute pre impact.",tags:["nootropic","expensive"]},
+  {name:"L-Theanine",cat:"Focus",range:"100-300mg",cost:0.09,score:{focus:5,mood:5},desc:"Smooths caffeine and supports calm focus.",tags:["calm","focus"]},
+  {name:"Taurine",cat:"Focus",range:"1-2g",cost:0.025,score:{focus:4,hydration:6,endurance:4},desc:"Cheap, versatile, useful for hydration and a cleaner feel.",tags:["cheap","hydration","stim-free"]},
+
+  {name:"Caffeine Anhydrous",cat:"Energy",range:"100-300mg",cost:0.035,score:{energy:10},desc:"Core stimulant. Great effect, but crash and jitter risk.",tags:["stim","caffeine","crash risk"]},
+  {name:"Natural Caffeine",cat:"Energy",range:"75-200mg",cost:0.07,score:{energy:8},desc:"Marketing-friendly caffeine source. Still caffeine.",tags:["stim","caffeine"]},
+  {name:"Theobromine",cat:"Energy",range:"100-300mg",cost:0.08,score:{energy:5,mood:3},desc:"Smoother stimulant feel than caffeine for some people.",tags:["stim","smooth"]},
+  {name:"Dynamine",cat:"Energy",range:"50-150mg",cost:0.22,score:{energy:7},desc:"Fast-feeling stimulant ingredient. Needs careful review.",tags:["stim","review","expensive"]},
+  {name:"TeaCrine",cat:"Energy",range:"50-150mg",cost:0.24,score:{energy:6},desc:"Longer-feeling stimulant/nootropic ingredient. Expensive.",tags:["stim","expensive","review"]},
+
+  {name:"Creatine Monohydrate",cat:"Strength",range:"3-5g",cost:0.025,score:{strength:9},desc:"Most proven strength/performance supplement. Adds big powder load.",tags:["cheap","proven","powder load"]},
+  {name:"Betaine Anhydrous",cat:"Strength",range:"1.25-2.5g",cost:0.045,score:{strength:6,endurance:3},desc:"Power output and body comp support. Good formula backbone.",tags:["strength","stim-free"]},
+  {name:"Beta-Alanine",cat:"Endurance",range:"1.6-3.2g",cost:0.035,score:{endurance:7},desc:"Endurance and buffering ingredient. Causes tingles for many users.",tags:["tingles","endurance"]},
+  {name:"L-Carnitine L-Tartrate",cat:"Endurance",range:"1-2g",cost:0.08,score:{endurance:4},desc:"Recovery and performance support. Can affect flavor.",tags:["review"]},
+  {name:"PeakO2",cat:"Endurance",range:"1-2g",cost:0.18,score:{endurance:7},desc:"Mushroom blend used for endurance/performance positioning.",tags:["expensive","endurance"]},
+
+  {name:"Sodium Chloride",cat:"Hydration",range:"300-1000mg",cost:0.004,score:{hydration:8},desc:"Basic sodium source. Cheap and important for sweat and training.",tags:["cheap","salty"]},
+  {name:"Potassium Citrate",cat:"Hydration",range:"100-300mg",cost:0.03,score:{hydration:5},desc:"Electrolyte support. Keep dose reasonable.",tags:["electrolyte"]},
+  {name:"Magnesium Citrate",cat:"Hydration",range:"50-150mg",cost:0.035,score:{hydration:3},desc:"Mineral support. Too much can be rough on the stomach.",tags:["electrolyte","stomach risk"]},
+  {name:"Coconut Water Powder",cat:"Hydration",range:"500-2000mg",cost:0.07,score:{hydration:5},desc:"Natural hydration story. Taste and cost vary.",tags:["natural","hydration"]},
+
+  {name:"Natural Flavor System",cat:"Flavor",range:"1-3g",cost:0.06,score:{taste:8},desc:"Flavor base placeholder. Manufacturer will finalize.",tags:["flavor"]},
+  {name:"Citric Acid",cat:"Flavor",range:"500-1500mg",cost:0.012,score:{taste:5},desc:"Adds sour/tart bite. Useful for candy and citrus profiles.",tags:["sour","cheap"]},
+  {name:"Malic Acid",cat:"Flavor",range:"500-1500mg",cost:0.018,score:{taste:5},desc:"Sour candy feel. Good for green apple, blue razz, sour profiles.",tags:["sour"]},
+  {name:"Sucralose",cat:"Flavor",range:"50-200mg",cost:0.04,score:{taste:6},desc:"Common high-intensity sweetener. Tiny amount needed.",tags:["sweetener"]},
+  {name:"Stevia",cat:"Flavor",range:"50-200mg",cost:0.06,score:{taste:4},desc:"Natural sweetener angle. Aftertaste can be polarizing.",tags:["natural","aftertaste"]},
+
+  {name:"Black Pepper Extract",cat:"Other",range:"5-10mg",cost:0.18,score:{},desc:"Bioavailability marketing ingredient. Needs review.",tags:["review"]},
+  {name:"AstraGin",cat:"Other",range:"25-50mg",cost:0.5,score:{},desc:"Absorption-support branded ingredient. Expensive per gram but low dose.",tags:["branded","expensive"]},
+  {name:"Himalayan Pink Salt",cat:"Hydration",range:"300-1000mg",cost:0.006,score:{hydration:7},desc:"Electrolyte/salt story. Mostly sodium chloride with branding appeal.",tags:["cheap","salty"]},
+].map((ingredient,id) => ({...ingredient,id,unit:"g",dose:parseDoseRange(ingredient.range)}));
+
+const state = {
+  activeCat:"All",
+  formula:[],
+  surveySignals:null,
+  lastNotice:""
+};
+
+const scoreKeys = ["pump","focus","energy","hydration","endurance","strength","taste","mood"];
+const labels = [
+  ["pump","Pump"],
+  ["focus","Focus"],
+  ["energy","Energy"],
+  ["hydration","Hydration"],
+  ["endurance","Endurance"],
+  ["strength","Strength"],
+  ["taste","Taste"]
+];
+const cats = ["All",...new Set(ingredients.map(i=>i.cat))];
+const el = id => document.getElementById(id);
+const money = value => `$${Number(value || 0).toFixed(2)}`;
+const clamp = (value,min,max) => Math.max(min,Math.min(max,value));
+
+function parseDoseRange(range){
+  const normalized = String(range).toLowerCase().replace(/\s/g,"");
+  const match = normalized.match(/([\d.]+)-([\d.]+)(mg|g)/);
+  if(!match) return {min:0,max:0,unit:"g",mid:1};
+  const factor = match[3] === "mg" ? 0.001 : 1;
+  const min = Number(match[1]) * factor;
+  const max = Number(match[2]) * factor;
+  return {min,max,unit:match[3],mid:Number(((min + max) / 2).toFixed(3))};
+}
+
+function safeText(value){
+  return String(value ?? "").replace(/[&<>"']/g,char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  }[char]));
+}
+
+function formatGrams(value){
+  const grams = Number(value || 0);
+  if(grams > 0 && grams < 1) return `${Math.round(grams * 1000)}mg`;
+  return `${Number(grams.toFixed(2))}g`;
+}
+
+function doseStatus(item){
+  if(!item.dose || !item.dose.max) return {kind:"good",label:"No range"};
+  if(item.amount < item.dose.min) return {kind:"low",label:"Below range"};
+  if(item.amount > item.dose.max) return {kind:"high",label:"Above range"};
+  return {kind:"good",label:"In range"};
+}
+
+function renderTabs(){
+  el("tabs").innerHTML = cats.map(cat => (
+    `<button class="tab ${state.activeCat === cat ? "active" : ""}" data-cat="${safeText(cat)}">${safeText(cat)}</button>`
+  )).join("");
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.addEventListener("click",() => {
+      state.activeCat = tab.dataset.cat;
+      renderIngredients();
+    });
+  });
+}
+
+function getFilteredIngredients(){
+  const query = el("search").value.toLowerCase().trim();
+  const sortMode = el("sortMode").value;
+  const filtered = ingredients.filter(item =>
+    (state.activeCat === "All" || item.cat === state.activeCat) &&
+    [item.name,item.desc,item.cat,item.range,item.tags.join(" ")].join(" ").toLowerCase().includes(query)
+  );
+
+  const sorted = [...filtered];
+  if(sortMode === "name") sorted.sort((a,b) => a.name.localeCompare(b.name));
+  if(sortMode === "cost") sorted.sort((a,b) => a.cost - b.cost);
+  if(sortMode === "load") sorted.sort((a,b) => a.dose.mid - b.dose.mid);
+  if(sortMode === "category") sorted.sort((a,b) => a.cat.localeCompare(b.cat) || a.name.localeCompare(b.name));
+  return sorted;
+}
+
+function renderIngredients(){
+  const list = getFilteredIngredients();
+  el("ingredientList").innerHTML = list.length ? list.map(item => {
+    const inFormula = state.formula.find(row => row.id === item.id);
+    return `
+      <article class="ingredient">
+        <div class="ingTop">
+          <div>
+            <div class="ingName">${safeText(item.name)}</div>
+            <div class="ingDesc">${safeText(item.desc)}</div>
+          </div>
+          <span class="badge">${safeText(item.cat)}</span>
+        </div>
+        <div class="meta">
+          <span class="tag">Range: ${safeText(item.range)}</span>
+          <span class="tag">Cost: $${item.cost.toFixed(3)}/g</span>
+          ${item.tags.map(tag => `<span class="tag">${safeText(tag)}</span>`).join("")}
+        </div>
+        <div class="addRow">
+          <input type="number" min="0" step="0.01" value="${item.dose.mid}" id="amt_${item.id}" aria-label="Amount for ${safeText(item.name)} in grams">
+          <button class="light tiny" type="button" data-mid="${item.id}">Mid</button>
+          <button class="primary" type="button" data-add="${item.id}">${inFormula ? "Add +" : "Add"}</button>
+        </div>
+      </article>
+    `;
+  }).join("") : `<p class="help">No ingredients match that search.</p>`;
+
+  document.querySelectorAll("[data-add]").forEach(button => {
+    button.addEventListener("click",() => addIngredient(Number(button.dataset.add)));
+  });
+  document.querySelectorAll("[data-mid]").forEach(button => {
+    button.addEventListener("click",() => {
+      const item = ingredients.find(row => row.id === Number(button.dataset.mid));
+      el(`amt_${item.id}`).value = item.dose.mid;
+    });
+  });
+}
+
+function addIngredient(id){
+  const ing = ingredients.find(item => item.id === id);
+  const amount = Math.max(0,Number(el(`amt_${id}`).value || 0));
+  const existing = state.formula.find(item => item.id === id);
+  if(existing) existing.amount = Number((existing.amount + amount).toFixed(3));
+  else state.formula.push({...ing,amount});
+  render();
+}
+
+function removeIngredient(index){
+  state.formula.splice(index,1);
+  render();
+}
+
+function updateAmount(index,value){
+  state.formula[index].amount = Math.max(0,Number(value || 0));
+  renderFormula();
+}
+
+function setAmount(index,value){
+  state.formula[index].amount = Number(value.toFixed(3));
+  renderFormula();
+}
+
+function totals(){
+  const grams = state.formula.reduce((sum,item) => sum + Number(item.amount || 0),0);
+  const cost = state.formula.reduce((sum,item) => sum + (Number(item.amount || 0) * item.cost),0);
+  const target = Number(el("targetScoop").value || 18);
+  const retail = Number(el("retailPrice").value || 0);
+  const margin = retail > 0 ? ((retail - cost) / retail) * 100 : 0;
+  return {grams,cost,target,retail,margin,pct:target ? (grams / target) * 100 : 0};
+}
+
+function scoreFormula(){
+  const score = Object.fromEntries(scoreKeys.map(key => [key,0]));
+  state.formula.forEach(item => {
+    const ratio = item.dose?.mid ? clamp(item.amount / item.dose.mid,0,1.35) : clamp(item.amount / 2,0,1.35);
+    Object.entries(item.score || {}).forEach(([key,value]) => {
+      score[key] = (score[key] || 0) + (value * ratio);
+    });
+  });
+  Object.keys(score).forEach(key => score[key] = clamp(Math.round(score[key]),0,10));
+  return score;
+}
+
+function categoryMix(){
+  const t = totals();
+  const byCat = {};
+  state.formula.forEach(item => {
+    byCat[item.cat] = (byCat[item.cat] || 0) + Number(item.amount || 0);
+  });
+  return Object.entries(byCat)
+    .sort((a,b) => b[1] - a[1])
+    .map(([cat,grams]) => ({cat,grams,pct:t.grams ? (grams / t.grams) * 100 : 0}));
+}
+
+function buildWarnings(){
+  const t = totals();
+  const warnings = [];
+  const doseProblems = state.formula.filter(item => doseStatus(item).kind !== "good");
+
+  if(!state.formula.length) warnings.push({kind:"danger",text:"Add ingredients to start building."});
+  if(t.grams > t.target) warnings.push({kind:"danger",text:`Scoop load is over target: ${t.grams.toFixed(2)}g against ${t.target}g.`});
+  if(t.grams > 22) warnings.push({kind:"danger",text:"Large serving size. Flavoring, solubility, and mouthfeel may get harder."});
+  if(doseProblems.length) warnings.push({kind:"danger",text:`${doseProblems.length} ingredient dose ${doseProblems.length === 1 ? "is" : "are"} outside the planning range.`});
+  if(state.formula.some(item => item.tags.includes("stim"))) warnings.push({kind:"danger",text:"Contains stimulant ingredients. Caffeine/stim safety and labeling need review."});
+  if(state.formula.some(item => item.tags.includes("tingles"))) warnings.push({kind:"warn",text:"Contains beta-alanine or tingle-risk ingredients."});
+  if(state.formula.some(item => item.tags.includes("clump risk"))) warnings.push({kind:"warn",text:"Contains clump-risk ingredients. Packaging and moisture control matter."});
+  if(t.cost > 1.25) warnings.push({kind:"warn",text:"High estimated ingredient cost per serving. Margins may get tight."});
+  if(t.retail && t.margin < 45) warnings.push({kind:"warn",text:`Gross margin cue is low at ${Math.round(t.margin)}% before packaging, labor, freight, fees, and waste.`});
+  if(state.surveySignals) {
+    const score = scoreFormula();
+    const misses = Object.entries(state.surveySignals.averages || {})
+      .filter(([key,value]) => score[key] !== undefined && score[key] + 2 < Number(value));
+    if(misses.length) warnings.push({kind:"warn",text:`Survey asks outpace formula in ${misses.map(([key]) => key).join(", ")}.`});
+  }
+  if(!warnings.length) warnings.push({kind:"good",text:"Planning checks look clean. Qualified review is still required before production."});
+  return warnings;
+}
+
+function readinessLabel(warnings){
+  if(!state.formula.length) return "Draft";
+  if(warnings.some(w => w.kind === "danger")) return "Needs work";
+  if(warnings.some(w => w.kind === "warn")) return "Review";
+  return "Clean draft";
+}
+
+function renderFormula(){
+  const t = totals();
+  const warnings = buildWarnings();
+  const doseProblems = state.formula.filter(item => doseStatus(item).kind !== "good").length;
+
+  el("totalGrams").textContent = `${t.grams.toFixed(2)}g`;
+  el("costServing").textContent = money(t.cost);
+  el("costTub").textContent = money(t.cost * 30);
+  el("grossMargin").textContent = t.retail ? `${Math.round(t.margin)}%` : "Set price";
+  el("fill").style.height = `${clamp(t.pct,0,100)}%`;
+  el("tankLabel").textContent = `${Math.round(t.pct)}%`;
+  el("readiness").textContent = readinessLabel(warnings);
+  el("doseStatus").textContent = `${doseProblems}/${state.formula.length}`;
+  el("marginCue").textContent = t.retail ? `${Math.round(t.margin)}%` : "Set price";
+
+  el("formulaList").innerHTML = state.formula.length ? state.formula.map((item,index) => {
+    const status = doseStatus(item);
+    return `
+      <article class="formulaItem">
+        <div class="formulaTop">
+          <div>
+            <b>${safeText(item.name)}</b>
+            <div class="help">Range ${safeText(item.range)} | ${money(item.amount * item.cost)}/serving</div>
+          </div>
+          <span class="badge">${safeText(item.cat)}</span>
+        </div>
+        <div class="amountRow">
+          <input type="range" min="0" max="${Math.max(10,item.dose.max * 1.6)}" step="0.01" value="${item.amount}" data-range="${index}" aria-label="${safeText(item.name)} amount slider">
+          <input type="number" min="0" step="0.01" value="${item.amount}" data-amount="${index}" aria-label="${safeText(item.name)} amount in grams">
+          <button class="danger tiny" type="button" data-remove="${index}" aria-label="Remove ${safeText(item.name)}">x</button>
+        </div>
+        <div class="rangeLine">
+          <span>${formatGrams(item.amount)} in formula</span>
+          <span class="doseFlag ${status.kind}">${status.label}</span>
+        </div>
+        <div class="actions" style="margin-top:9px">
+          <button class="light tiny" type="button" data-min="${index}">Min</button>
+          <button class="light tiny" type="button" data-midset="${index}">Mid</button>
+          <button class="light tiny" type="button" data-max="${index}">Max</button>
+        </div>
+      </article>
+    `;
+  }).join("") : `<p class="help">No ingredients yet. Add ingredients from the library.</p>`;
+
+  document.querySelectorAll("[data-range]").forEach(input => input.addEventListener("input",() => updateAmount(Number(input.dataset.range),input.value)));
+  document.querySelectorAll("[data-amount]").forEach(input => input.addEventListener("change",() => updateAmount(Number(input.dataset.amount),input.value)));
+  document.querySelectorAll("[data-remove]").forEach(button => button.addEventListener("click",() => removeIngredient(Number(button.dataset.remove))));
+  document.querySelectorAll("[data-min]").forEach(button => button.addEventListener("click",() => setAmount(Number(button.dataset.min),state.formula[Number(button.dataset.min)].dose.min)));
+  document.querySelectorAll("[data-midset]").forEach(button => button.addEventListener("click",() => setAmount(Number(button.dataset.midset),state.formula[Number(button.dataset.midset)].dose.mid)));
+  document.querySelectorAll("[data-max]").forEach(button => button.addEventListener("click",() => setAmount(Number(button.dataset.max),state.formula[Number(button.dataset.max)].dose.max)));
+
+  renderOutput(warnings);
+}
+
+function renderOutput(existingWarnings){
+  const score = scoreFormula();
+  const target = state.surveySignals?.averages || null;
+
+  el("signals").innerHTML = labels.map(([key,label]) => {
+    const targetValue = target && Number(target[key]);
+    const marker = Number.isFinite(targetValue) ? `<span class="targetMarker" style="left:${clamp(targetValue * 10,0,100)}%" title="Survey target"></span>` : "";
+    return `
+      <div class="signal">
+        <div class="signalTop"><span>${label}</span><span>${score[key]}/10${Number.isFinite(targetValue) ? ` target ${targetValue}` : ""}</span></div>
+        <div class="bar">${marker}<i style="width:${score[key] * 10}%"></i></div>
+      </div>
+    `;
+  }).join("");
+
+  const mixes = categoryMix();
+  el("categoryMix").innerHTML = mixes.length ? mixes.map(item => `
+    <div class="summaryBox">
+      <b>${safeText(item.cat)}</b>
+      <span>${item.grams.toFixed(2)}g | ${Math.round(item.pct)}% of serving</span>
+    </div>
+  `).join("") : `<p class="help">Category mix appears after ingredients are added.</p>`;
+
+  const warnings = existingWarnings || buildWarnings();
+  el("warnings").innerHTML = warnings.map(warning => `<div class="warning ${warning.kind === "good" ? "good" : warning.kind === "danger" ? "danger" : ""}">${safeText(warning.text)}</div>`).join("");
+
+  el("surveyFit").textContent = target ? `${surveyFit(score,target)}%` : "No survey";
+  el("preview").textContent = JSON.stringify(buildExport(),null,2);
+}
+
+function surveyFit(score,target){
+  const available = Object.entries(target).filter(([key,value]) => score[key] !== undefined && Number.isFinite(Number(value)));
+  if(!available.length) return 0;
+  const total = available.reduce((sum,[key,value]) => sum + Math.max(0,10 - Math.abs(score[key] - Number(value))),0);
+  return Math.round((total / (available.length * 10)) * 100);
+}
+
+function buildExport(){
+  const t = totals();
+  return {
+    formulaName:el("formulaName").value.trim() || "Untitled Formula",
+    createdAt:new Date().toISOString(),
+    totalGrams:Number(t.grams.toFixed(3)),
+    targetScoopGrams:t.target,
+    fillPercent:Math.round(t.pct),
+    retailPricePerServing:t.retail,
+    estimatedCostPerServing:Number(t.cost.toFixed(3)),
+    estimatedIngredientCost30Servings:Number((t.cost * 30).toFixed(2)),
+    grossMarginPercent:t.retail ? Math.round(t.margin) : null,
+    readiness:el("readiness").textContent,
+    formulaScore:scoreFormula(),
+    categoryMix:categoryMix().map(item => ({
+      category:item.cat,
+      grams:Number(item.grams.toFixed(3)),
+      percentOfServing:Math.round(item.pct)
+    })),
+    ingredients:state.formula.map(item => ({
+      name:item.name,
+      category:item.cat,
+      amountGrams:Number(item.amount.toFixed(3)),
+      amountDisplay:formatGrams(item.amount),
+      planningRange:item.range,
+      doseStatus:doseStatus(item).label,
+      estimatedCostPerGram:item.cost,
+      estimatedCostPerServing:Number((item.amount * item.cost).toFixed(3)),
+      tags:item.tags,
+      description:item.desc
+    })),
+    warnings:buildWarnings().map(warning => warning.text),
+    surveySignals:state.surveySignals,
+    manufacturerNotes:el("notes").value,
+    disclaimer:"Planning tool only. Final formula, dosage, safety, claims, labeling, and manufacturing must be reviewed by qualified professionals and a compliant manufacturer."
+  };
+}
+
+function exportFormula(){
+  const blob = new Blob([JSON.stringify(buildExport(),null,2)],{type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const name = (el("formulaName").value || "formula").trim().replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"").toLowerCase();
+  a.href = url;
+  a.download = `${name || "formula"}-brief.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+async function copyExport(){
+  const text = JSON.stringify(buildExport(),null,2);
+  try{
+    await navigator.clipboard.writeText(text);
+    state.lastNotice = "Copied export JSON.";
+    alert(state.lastNotice);
+  }catch(err){
+    window.prompt("Copy formula JSON:",text);
+  }
+}
+
+function saveLocal(){
+  localStorage.setItem("formulaLabCurrentFormula",JSON.stringify(buildExport(),null,2));
+  alert("Saved locally.");
+}
+
+function loadLocal(){
+  try{
+    const saved = JSON.parse(localStorage.getItem("formulaLabCurrentFormula") || "null");
+    if(!saved) return alert("No saved formula found.");
+    hydrateFormula(saved);
+  }catch(err){
+    alert("Saved formula could not be read.");
+  }
+}
+
+function hydrateFormula(saved){
+  el("formulaName").value = saved.formulaName || "Loaded Formula";
+  el("targetScoop").value = saved.targetScoopGrams || 18;
+  el("retailPrice").value = saved.retailPricePerServing || 2.5;
+  el("notes").value = saved.manufacturerNotes || "";
+  state.formula = (saved.ingredients || []).map(savedIng => {
+    const base = ingredients.find(item => item.name === savedIng.name) || {
+      id:Date.now() + Math.random(),
+      name:savedIng.name || "Custom Ingredient",
+      cat:savedIng.category || "Other",
+      range:savedIng.planningRange || "0-0g",
+      cost:savedIng.estimatedCostPerGram || 0,
+      score:{},
+      desc:savedIng.description || "",
+      tags:savedIng.tags || []
+    };
+    const dose = base.dose || parseDoseRange(base.range);
+    return {
+      ...base,
+      cat:savedIng.category || base.cat,
+      amount:Number(savedIng.amountGrams || 0),
+      cost:Number(savedIng.estimatedCostPerGram || base.cost || 0),
+      dose
+    };
+  });
+  state.surveySignals = saved.surveySignals || null;
+  render();
+}
+
+function importSurvey(file){
+  const reader = new FileReader();
+  reader.onload = () => {
+    try{
+      const data = JSON.parse(reader.result);
+      const rows = Array.isArray(data) ? data : [data];
+      const signals = rows
+        .map(row => row.formulaSignals || row.averages || row.formulaScore || row)
+        .filter(signal => signal && typeof signal === "object");
+      const keys = scoreKeys.filter(key => signals.some(signal => Number.isFinite(Number(signal[key]))));
+      if(!keys.length) return alert("No recognizable formula signal scores found in that JSON.");
+
+      const averages = {};
+      keys.forEach(key => {
+        const values = signals.map(signal => Number(signal[key])).filter(Number.isFinite);
+        averages[key] = Number((values.reduce((sum,value) => sum + value,0) / values.length).toFixed(1));
+      });
+
+      state.surveySignals = {responsesAnalyzed:signals.length,averages};
+      alert(`Imported ${signals.length} survey signal profile${signals.length === 1 ? "" : "s"}.`);
+      render();
+    }catch(err){
+      alert("Could not read survey JSON.");
+    }
+  };
+  reader.readAsText(file);
+}
+
+function newFormula(){
+  if(confirm("Clear current formula?")){
+    state.formula = [];
+    state.surveySignals = null;
+    el("formulaName").value = "Clean Pre v1";
+    el("targetScoop").value = 18;
+    el("retailPrice").value = 2.5;
+    el("notes").value = "";
+    render();
+  }
+}
+
+function render(){
+  renderTabs();
+  renderIngredients();
+  renderFormula();
+}
+
+el("search").addEventListener("input",renderIngredients);
+el("sortMode").addEventListener("change",renderIngredients);
+el("targetScoop").addEventListener("input",renderFormula);
+el("retailPrice").addEventListener("input",renderFormula);
+el("formulaName").addEventListener("input",() => renderOutput());
+el("notes").addEventListener("input",() => renderOutput());
+el("exportFormula").addEventListener("click",exportFormula);
+el("copyExport").addEventListener("click",copyExport);
+el("saveLocal").addEventListener("click",saveLocal);
+el("loadLocal").addEventListener("click",loadLocal);
+el("newFormula").addEventListener("click",newFormula);
+el("surveyImport").addEventListener("change",event => event.target.files[0] && importSurvey(event.target.files[0]));
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Book Enricher Lab</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>Book Enricher Lab</h1>
+          <p id="subtitle">Loading catalog...</p>
+        </div>
+        <div class="actions">
+          <label class="toggle">
+            <input id="use-current-input" type="checkbox" />
+            <span>Use current order on rerun</span>
+          </label>
+          <button id="save-order" type="button">Save order</button>
+          <button id="rerun" type="button">Rerun enrichment</button>
+        </div>
+      </header>
+
+      <section class="metrics" id="metrics"></section>
+
+      <section class="workspace">
+        <aside class="filters">
+          <input id="search" type="search" placeholder="Search books, tags, files" />
+          <div class="tabs" role="tablist" aria-label="Book filters">
+            <button class="active" data-filter="all" type="button">All</button>
+            <button data-filter="ready" type="button">Ready</button>
+            <button data-filter="cover-only" type="button">Missing EPUB</button>
+            <button data-filter="changed" type="button">Filename fixes</button>
+          </div>
+          <section>
+            <h2>Weights</h2>
+            <div id="weights" class="weights"></div>
+          </section>
+          <section>
+            <h2>Run Log</h2>
+            <pre id="log">No run yet.</pre>
+          </section>
+        </aside>
+
+        <section class="book-list-wrap">
+          <div class="list-head">
+            <strong id="visible-count">0 books</strong>
+            <span>Drag rows to move them around.</span>
+          </div>
+          <div id="book-list" class="book-list" aria-live="polite"></div>
+        </section>
+
+        <aside class="details">
+          <section id="details-panel">
+            <p>Select a book to inspect the match weights and assets.</p>
+          </section>
+          <section>
+            <h2>Missing EPUBs</h2>
+            <div id="missing-list" class="mini-list"></div>
+          </section>
+          <section>
+            <h2>Extra EPUBs</h2>
+            <div id="extra-list" class="mini-list"></div>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

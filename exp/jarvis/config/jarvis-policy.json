@@ -1,0 +1,41 @@
+{
+  "autoApprovedTools": [
+    "scanBooksJson",
+    "findDuplicatePaths",
+    "calculateReadingTimes",
+    "generateCodexPrompt",
+    "summarizeProjectState"
+  ],
+  "approvalRequiredTools": [
+    "pushToGitHub",
+    "publishContent",
+    "sendMessages",
+    "spendMoney",
+    "changeDomains",
+    "deleteFiles",
+    "modifyPayments"
+  ],
+  "deniedTools": [],
+  "dailyApiBudgetUsd": 10,
+  "projectPriorities": {
+    "JJU": 10,
+    "Nexus": 8,
+    "Jarvis": 7,
+    "RandomNewProject": 2
+  },
+  "behaviorRules": [
+    "Prefer shipping over rebuilding.",
+    "Do not start major new projects when a launch is near.",
+    "Reduce friction.",
+    "Preserve momentum.",
+    "Queue risky actions for approval.",
+    "Never spend money, publish, delete, message people, push to GitHub, or change domains without explicit approval.",
+    "Optimize for highest leverage with lowest chaos."
+  ],
+  "riskRules": {
+    "unknownToolsRequireApproval": true,
+    "highRiskRequiresApproval": true,
+    "mediumRiskUnknownToolsRequireApproval": true,
+    "denyWhenDailyBudgetExceeded": true
+  }
+}

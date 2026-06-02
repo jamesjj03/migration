@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formula Lab Survey</title>
+<style>
+:root {
+  --bg: #f6f1ea;
+  --surface: #fffdf8;
+  --surface-strong: #ffffff;
+  --ink: #171717;
+  --muted: #625e58;
+  --line: #ded6cc;
+  --line-strong: #bfb4a8;
+  --accent: #e6462e;
+  --accent-2: #1e7a72;
+  --accent-3: #f0b429;
+  --focus: rgba(30, 122, 114, .18);
+  --shadow: 0 24px 80px rgba(34, 28, 20, .12);
+  --radius: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    linear-gradient(90deg, rgba(23, 23, 23, .04) 1px, transparent 1px),
+    linear-gradient(rgba(23, 23, 23, .04) 1px, transparent 1px),
+    linear-gradient(135deg, #fffaf2 0%, var(--bg) 48%, #edf7f5 100%);
+  background-size: 34px 34px, 34px 34px, auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 0;
+}
+
+.wrap {
+  width: min(1040px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 18px 0 56px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0 14px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-weight: 900;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #111;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--accent), var(--accent-3) 52%, var(--accent-2));
+  color: #fff;
+  box-shadow: 6px 6px 0 #111;
+}
+
+.admin-trigger {
+  inline-size: 42px;
+  block-size: 42px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, .72);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.admin-trigger:hover,
+.admin-trigger:focus-visible {
+  border-color: var(--ink);
+  outline: 0;
+}
+
+.hero {
+  min-height: 54vh;
+  display: grid;
+  align-content: center;
+  padding: 28px 0 36px;
+}
+
+.badge {
+  width: fit-content;
+  margin-bottom: 14px;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, .72);
+  color: #3d3833;
+  font-size: 13px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  max-width: 900px;
+  font-size: clamp(44px, 9vw, 90px);
+  line-height: .96;
+  letter-spacing: 0;
+}
+
+.highlight {
+  color: var(--accent);
+}
+
+.hero-text {
+  max-width: 680px;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: clamp(17px, 2.3vw, 21px);
+  line-height: 1.52;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.stat {
+  min-height: 58px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, .74);
+  font-size: 13px;
+  font-weight: 850;
+  line-height: 1.25;
+}
+
+.progress-shell {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 10px 0;
+  background: rgba(246, 241, 234, .76);
+  backdrop-filter: blur(14px);
+}
+
+.progress-frame {
+  height: 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .78);
+  overflow: hidden;
+}
+
+.progress {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-3), var(--accent-2));
+  transition: width .2s ease;
+}
+
+form,
+.admin-panel,
+.data-panel {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: rgba(255, 253, 248, .88);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.section {
+  padding: 30px;
+  border-bottom: 1px solid var(--line);
+}
+
+.section:last-child {
+  border-bottom: 0;
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(180px, 290px) 1fr;
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 22px;
+}
+
+h2 {
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+.help {
+  color: var(--muted);
+  line-height: 1.52;
+}
+
+.field-label,
+legend {
+  display: block;
+  margin: 18px 0 9px;
+  color: #2d2925;
+  font-weight: 900;
+}
+
+fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 50px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 13px 14px;
+  background: rgba(255, 255, 255, .86);
+  color: var(--ink);
+  outline: 0;
+}
+
+textarea {
+  min-height: 116px;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 5px var(--focus);
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.option {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, .72);
+  cursor: pointer;
+  font-weight: 800;
+  line-height: 1.24;
+  transition: border-color .15s ease, background .15s ease, transform .15s ease;
+}
+
+.option:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent-2);
+}
+
+.option input {
+  inline-size: 20px;
+  block-size: 20px;
+  min-height: 20px;
+  padding: 0;
+  accent-color: var(--accent-2);
+}
+
+.option:has(input:checked) {
+  border-color: var(--accent-2);
+  background: #e9f7f4;
+}
+
+.slider-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.slider-card {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, .7);
+}
+
+.slider-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-weight: 900;
+}
+
+output {
+  min-width: 38px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  text-align: center;
+  font-weight: 900;
+}
+
+input[type="range"] {
+  min-height: 26px;
+  padding: 0;
+  border: 0;
+  accent-color: var(--accent-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 26px 30px 30px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.button:hover,
+.button:focus-visible {
+  transform: translateY(-1px);
+  outline: 0;
+}
+
+.primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 12px 26px rgba(230, 70, 46, .22);
+}
+
+.secondary {
+  background: var(--ink);
+  color: #fff;
+}
+
+.light {
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  color: var(--ink);
+}
+
+.status {
+  display: none;
+  margin: 0 30px 30px;
+  padding: 14px;
+  border: 1px solid #77aa8a;
+  border-radius: var(--radius);
+  background: #e9f7ee;
+  color: #163821;
+  font-weight: 850;
+}
+
+.admin-panel,
+.data-panel {
+  display: none;
+  margin: 18px 0;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.admin-panel textarea {
+  min-height: 150px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+
+.data-panel {
+  padding: 20px;
+}
+
+.data-panel summary {
+  cursor: pointer;
+  font-weight: 900;
+}
+
+pre {
+  max-height: 340px;
+  overflow: auto;
+  padding: 14px;
+  border-radius: var(--radius);
+  background: #111;
+  color: #e8ffe9;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(17, 17, 17, .48);
+  backdrop-filter: blur(10px);
+}
+
+.modal-box {
+  width: min(500px, 100%);
+  padding: 24px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface-strong);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .24);
+}
+
+.modal-box .actions {
+  padding: 18px 0 0;
+}
+
+@media (max-width: 780px) {
+  .wrap {
+    width: min(100% - 20px, 1040px);
+    padding-bottom: 34px;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 20px;
+  }
+
+  .stats,
+  .slider-grid,
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section,
+  .actions {
+    padding-inline: 18px;
+  }
+
+  .section-head {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand" aria-label="Survey brand">
+      <div class="brand-mark" aria-hidden="true">FL</div>
+      <span id="brandName">Formula Lab</span>
+    </div>
+    <button class="admin-trigger" type="button" id="adminOpen" aria-label="Open admin">...</button>
+  </header>
+
+  <section class="admin-panel" id="adminPanel" aria-label="Admin console">
+    <div class="section">
+      <div class="section-head">
+        <h2>Admin Console</h2>
+        <p class="help">Tune copy and survey options, then export locally collected responses.</p>
+      </div>
+      <div class="admin-grid">
+        <div>
+          <label class="field-label" for="adminBrandName">Brand name</label>
+          <input id="adminBrandName" autocomplete="off">
+        </div>
+        <div>
+          <label class="field-label" for="adminBadge">Hero badge</label>
+          <input id="adminBadge" autocomplete="off">
+        </div>
+        <div>
+          <label class="field-label" for="adminHeroTitle">Hero title</label>
+          <input id="adminHeroTitle" autocomplete="off">
+        </div>
+        <div>
+          <label class="field-label" for="adminHeroHighlight">Hero highlight</label>
+          <input id="adminHeroHighlight" autocomplete="off">
+        </div>
+        <div class="wide">
+          <label class="field-label" for="adminHeroText">Hero text</label>
+          <textarea id="adminHeroText"></textarea>
+        </div>
+        <div>
+          <label class="field-label" for="adminBrands">Current pre-workout brands</label>
+          <textarea id="adminBrands" spellcheck="false"></textarea>
+        </div>
+        <div>
+          <label class="field-label" for="adminFlavors">Flavor options</label>
+          <textarea id="adminFlavors" spellcheck="false"></textarea>
+        </div>
+        <div>
+          <label class="field-label" for="adminEffects">Effect options</label>
+          <textarea id="adminEffects" spellcheck="false"></textarea>
+        </div>
+        <div>
+          <label class="field-label" for="adminHates">Side-effect options</label>
+          <textarea id="adminHates" spellcheck="false"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="button primary" type="button" id="saveAdmin">Save Changes</button>
+      <button class="button secondary" type="button" id="downloadJsonAdmin">Export JSON</button>
+      <button class="button secondary" type="button" id="downloadCsvAdmin">Export CSV</button>
+      <button class="button light" type="button" id="resetAdmin">Reset Copy</button>
+      <button class="button light" type="button" id="clearResponses">Clear Local Responses</button>
+      <button class="button light" type="button" id="lockAdmin">Lock</button>
+    </div>
+  </section>
+
+  <section class="hero">
+    <div class="badge" id="heroBadge">Pre-Workout Research</div>
+    <h1><span id="heroTitle">Build the next</span> <span class="highlight" id="heroHighlight">clean pre.</span></h1>
+    <p class="hero-text" id="heroText">Quick survey. Real gym feedback. Help shape a cleaner pre-workout before the formula is built.</p>
+    <div class="stats" aria-label="Survey details">
+      <div class="stat">2-3 minutes</div>
+      <div class="stat">No spam</div>
+      <div class="stat">Flavor, pump, focus</div>
+      <div class="stat">Built from real answers</div>
+    </div>
+  </section>
+
+  <div class="progress-shell" aria-label="Survey progress">
+    <div class="progress-frame"><div class="progress" id="progress"></div></div>
+  </div>
+
+  <form id="surveyForm">
+    <section class="section">
+      <div class="section-head">
+        <h2>Your gym profile</h2>
+        <p class="help">This helps separate casual answers from advanced, high-context feedback.</p>
+      </div>
+
+      <label class="field-label" for="knowledge">How much do you know about pre-workout or supplements?</label>
+      <select id="knowledge" name="knowledge" required>
+        <option value="">Choose one</option>
+        <option value="1">Beginner</option>
+        <option value="2">Casual user</option>
+        <option value="3">Regular gym-goer</option>
+        <option value="4">Very knowledgeable</option>
+        <option value="5">Advanced ingredient nerd</option>
+      </select>
+
+      <label class="field-label" for="trainingFrequency">How often do you train?</label>
+      <select id="trainingFrequency" name="trainingFrequency" required>
+        <option value="">Choose one</option>
+        <option>1-2 days/week</option>
+        <option>3-4 days/week</option>
+        <option>5-6 days/week</option>
+        <option>Every day / athlete mode</option>
+      </select>
+
+      <fieldset>
+        <legend>What do you mainly train for?</legend>
+        <div class="option-grid" id="trainingGoalOptions"></div>
+      </fieldset>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>What should it do?</h2>
+        <p class="help">Pick the effects you care about most. These answers drive the formula signal score.</p>
+      </div>
+
+      <fieldset>
+        <legend>Most important effects</legend>
+        <div class="option-grid" id="effectOptions"></div>
+      </fieldset>
+
+      <div class="slider-grid">
+        <div class="slider-card">
+          <div class="slider-top"><label for="pumpScore">Pump priority</label><output for="pumpScore">5</output></div>
+          <input id="pumpScore" type="range" name="pumpScore" min="1" max="10" value="5">
+        </div>
+        <div class="slider-card">
+          <div class="slider-top"><label for="focusScore">Focus priority</label><output for="focusScore">5</output></div>
+          <input id="focusScore" type="range" name="focusScore" min="1" max="10" value="5">
+        </div>
+        <div class="slider-card">
+          <div class="slider-top"><label for="energyScore">Energy priority</label><output for="energyScore">5</output></div>
+          <input id="energyScore" type="range" name="energyScore" min="1" max="10" value="5">
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Caffeine and side effects</h2>
+        <p class="help">This tells us whether people want clean energy, stim-free, or something stronger.</p>
+      </div>
+
+      <label class="field-label" for="caffeinePreference">Ideal caffeine level</label>
+      <select id="caffeinePreference" name="caffeinePreference" required>
+        <option value="">Choose one</option>
+        <option value="stim-free">Stim-free / no caffeine</option>
+        <option value="low">Low caffeine</option>
+        <option value="moderate">Moderate caffeine</option>
+        <option value="high">High caffeine</option>
+        <option value="depends">Depends on the day</option>
+      </select>
+
+      <div class="slider-grid">
+        <div class="slider-card">
+          <div class="slider-top"><label for="caffeineSensitivity">Caffeine sensitivity</label><output for="caffeineSensitivity">5</output></div>
+          <input id="caffeineSensitivity" type="range" name="caffeineSensitivity" min="1" max="10" value="5">
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>What makes you stop using a pre?</legend>
+        <div class="option-grid" id="hateOptions"></div>
+      </fieldset>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Flavor and feel</h2>
+        <p class="help">Taste and texture decide whether a formula becomes a habit.</p>
+      </div>
+
+      <fieldset>
+        <legend>Flavor types you'd actually buy</legend>
+        <div class="option-grid" id="flavorOptions"></div>
+      </fieldset>
+
+      <div class="slider-grid">
+        <div class="slider-card">
+          <div class="slider-top"><label for="sweetness">Sweetness</label><output for="sweetness">5</output></div>
+          <input id="sweetness" type="range" name="sweetness" min="1" max="10" value="5">
+        </div>
+        <div class="slider-card">
+          <div class="slider-top"><label for="sourness">Sourness</label><output for="sourness">5</output></div>
+          <input id="sourness" type="range" name="sourness" min="1" max="10" value="5">
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>What do you buy now?</h2>
+        <p class="help">Brand, price, and purchase rhythm make the product target more realistic.</p>
+      </div>
+
+      <label class="field-label" for="currentBrand">Current pre-workout</label>
+      <input id="currentBrand" name="currentBrand" list="brandList" placeholder="Ghost, Bucked Up, Total War, Ryse, C4, Gorilla Mode...">
+      <datalist id="brandList"></datalist>
+
+      <label class="field-label" for="priceTarget">What price feels fair for a full tub?</label>
+      <select id="priceTarget" name="priceTarget" required>
+        <option value="">Choose one</option>
+        <option value="25">$25 or less</option>
+        <option value="30">$30</option>
+        <option value="35">$35</option>
+        <option value="40">$40</option>
+        <option value="45">$45</option>
+        <option value="50">$50+</option>
+      </select>
+
+      <label class="field-label" for="buyFrequency">How often do you buy pre-workout?</label>
+      <select id="buyFrequency" name="buyFrequency">
+        <option value="">Choose one</option>
+        <option>Never</option>
+        <option>Every few months</option>
+        <option>Every 1-2 months</option>
+        <option>Monthly</option>
+        <option>Multiple times per month</option>
+      </select>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Final answer</h2>
+        <p class="help">This is where the most useful honesty usually shows up.</p>
+      </div>
+
+      <label class="field-label" for="switchReason">What would make you switch from your current pre-workout?</label>
+      <textarea id="switchReason" name="switchReason" placeholder="Better price, better taste, cleaner formula, better pump, no crash, more focus, or anything else."></textarea>
+
+      <label class="field-label" for="contact">Email or Instagram handle optional</label>
+      <input id="contact" name="contact" placeholder="Optional" autocomplete="email">
+    </section>
+
+    <div class="actions">
+      <button class="button primary" type="submit">Submit Response</button>
+    </div>
+    <div class="status" id="statusBox" role="status" aria-live="polite"></div>
+  </form>
+
+  <details class="data-panel" id="dataPanel">
+    <summary>Local Data Preview</summary>
+    <pre id="preview">[]</pre>
+  </details>
+</div>
+
+<div class="modal" id="passModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+  <div class="modal-box">
+    <h2 id="adminTitle">Admin Unlock</h2>
+    <p class="help" style="margin-top:8px">Enter the local passcode for this copy of the page.</p>
+    <label class="field-label" for="passInput">Passcode</label>
+    <input id="passInput" type="password" autocomplete="current-password">
+    <div class="actions">
+      <button class="button primary" type="button" id="unlockBtn">Unlock</button>
+      <button class="button light" type="button" id="closeModal">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const STORAGE_KEY = "preworkoutSurveyResponses";
+  const SETTINGS_KEY = "preworkoutSurveySettings";
+  const ADMIN_PASSCODE = "matrix";
+  const SUPABASE_URL = "https://nsymdburixtqmmgtjzww.supabase.co";
+  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5zeW1kYnVyaXh0cW1tZ3Rqend3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgwMzE0MDQsImV4cCI6MjA5MzYwNzQwNH0.j-aXvPkfljW5AUS-Xsp0IPClh-UkrPRqG5SYDP1kMJg";
+
+  const DEFAULTS = {
+    brandName: "Formula Lab",
+    heroBadge: "Pre-Workout Research",
+    heroTitle: "Build the next",
+    heroHighlight: "clean pre.",
+    heroText: "Quick survey. Real gym feedback. Help shape a cleaner pre-workout before the formula is built.",
+    trainingGoals: ["Muscle", "Strength", "Fat loss", "Sports", "General fitness", "Endurance", "Powerlifting", "Bodybuilding"],
+    effects: ["Pump", "Focus", "Energy", "Endurance", "Better mood", "Hydration", "Strength output", "No crash", "Late-night safe", "Cleaner feel"],
+    hates: ["Jitters", "Crash", "Beta-alanine tingles", "Nausea", "Weird sweats", "Bad taste", "Chalky texture", "Too expensive", "Heart racing", "Sleeplessness"],
+    flavors: ["Blue raspberry", "Sour blue raspberry", "Cherry", "Black cherry", "Citrus", "Orange mango", "Watermelon", "Green apple", "Grape", "Sour candy", "Lemonade", "Strawberry lemonade", "Peach rings", "Tropical punch"],
+    brands: ["Ghost", "Bucked Up", "C4", "Gorilla Mode", "Ryse", "Total War", "Alani Nu", "RAW Nutrition", "Transparent Labs", "Optimum Nutrition", "Kaged", "Nutricost", "Legion Pulse", "Beyond Raw Lit", "Woke AF", "Psychotic", "Axe & Sledge", "JYM", "Cellucor", "Redcon1", "G Fuel", "Ekkovision", "Black Magic", "Huge Supplements", "BPN", "1st Phorm", "Rule One", "Six Star", "MuscleTech", "Pre-Kaged", "None right now"]
+  };
+
+  const form = document.getElementById("surveyForm");
+  const preview = document.getElementById("preview");
+  const statusBox = document.getElementById("statusBox");
+  const progress = document.getElementById("progress");
+  const adminPanel = document.getElementById("adminPanel");
+  const dataPanel = document.getElementById("dataPanel");
+  const passModal = document.getElementById("passModal");
+  const passInput = document.getElementById("passInput");
+
+  const safeJsonParse = (value, fallback) => {
+    try {
+      return JSON.parse(value) ?? fallback;
+    } catch {
+      return fallback;
+    }
+  };
+
+  const uniqueLines = id => [...new Set(document.getElementById(id).value
+    .split("\n")
+    .map(value => value.trim())
+    .filter(Boolean))];
+
+  const normalizeValue = text => String(text).trim().toLowerCase().replace(/\s+/g, " ");
+  const clamp = (number, min, max) => Math.max(min, Math.min(max, number));
+
+  function getSettings() {
+    return { ...DEFAULTS, ...safeJsonParse(localStorage.getItem(SETTINGS_KEY), {}) };
+  }
+
+  function saveSettings(settings) {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings, null, 2));
+  }
+
+  function getResponses() {
+    return safeJsonParse(localStorage.getItem(STORAGE_KEY), []);
+  }
+
+  function saveResponses(data) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data, null, 2));
+    renderPreview();
+  }
+
+  function clearNode(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  function renderChecks(containerId, name, items) {
+    const container = document.getElementById(containerId);
+    clearNode(container);
+
+    items.forEach(item => {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      const span = document.createElement("span");
+
+      label.className = "option";
+      input.type = "checkbox";
+      input.name = name;
+      input.value = normalizeValue(item);
+      span.textContent = item;
+
+      label.append(input, span);
+      container.append(label);
+    });
+  }
+
+  function renderBrandDatalist(brands) {
+    const datalist = document.getElementById("brandList");
+    clearNode(datalist);
+    brands.forEach(brand => {
+      const option = document.createElement("option");
+      option.value = brand;
+      datalist.append(option);
+    });
+  }
+
+  function bindRanges() {
+    document.querySelectorAll('input[type="range"]').forEach(range => {
+      const output = document.querySelector(`output[for="${range.id}"]`);
+      if (!output) return;
+      output.textContent = range.value;
+      range.oninput = () => {
+        output.textContent = range.value;
+      };
+    });
+  }
+
+  function applySettings() {
+    const settings = getSettings();
+
+    document.getElementById("brandName").textContent = settings.brandName;
+    document.getElementById("heroBadge").textContent = settings.heroBadge;
+    document.getElementById("heroTitle").textContent = settings.heroTitle;
+    document.getElementById("heroHighlight").textContent = settings.heroHighlight;
+    document.getElementById("heroText").textContent = settings.heroText;
+
+    renderChecks("trainingGoalOptions", "trainingGoals", settings.trainingGoals);
+    renderChecks("effectOptions", "effects", settings.effects);
+    renderChecks("hateOptions", "hates", settings.hates);
+    renderChecks("flavorOptions", "flavors", settings.flavors);
+    renderBrandDatalist(settings.brands);
+
+    document.getElementById("adminBrandName").value = settings.brandName;
+    document.getElementById("adminBadge").value = settings.heroBadge;
+    document.getElementById("adminHeroTitle").value = settings.heroTitle;
+    document.getElementById("adminHeroHighlight").value = settings.heroHighlight;
+    document.getElementById("adminHeroText").value = settings.heroText;
+    document.getElementById("adminBrands").value = settings.brands.join("\n");
+    document.getElementById("adminFlavors").value = settings.flavors.join("\n");
+    document.getElementById("adminEffects").value = settings.effects.join("\n");
+    document.getElementById("adminHates").value = settings.hates.join("\n");
+
+    bindRanges();
+    updateProgress();
+  }
+
+  function getChecked(name) {
+    return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(input => input.value);
+  }
+
+  function computeFormulaSignals(response) {
+    const effects = response.effects;
+    const hates = response.hates;
+    const caffeine = response.caffeine.preference;
+    const sensitivity = response.caffeine.sensitivity;
+    const price = response.priceTarget;
+    const hatesAny = values => hates.some(value => values.includes(value));
+
+    const pumpDemand = clamp(response.scores.pump + (effects.includes("pump") ? 2 : 0), 1, 10);
+    const focusDemand = clamp(response.scores.focus + (effects.includes("focus") ? 2 : 0) + (effects.includes("better mood") ? 1 : 0), 1, 10);
+    const energyDemand = clamp(response.scores.energy + (effects.includes("energy") ? 2 : 0), 1, 10);
+    const hydrationDemand = clamp((effects.includes("hydration") ? 8 : 3) + (effects.includes("endurance") ? 1 : 0), 1, 10);
+    const enduranceDemand = clamp((effects.includes("endurance") ? 8 : 3) + (response.trainingGoals.includes("endurance") ? 1 : 0), 1, 10);
+
+    let caffeineAvoidance = sensitivity;
+    if (caffeine === "stim-free") caffeineAvoidance += 4;
+    if (caffeine === "low") caffeineAvoidance += 2;
+    if (caffeine === "high") caffeineAvoidance -= 3;
+    if (hatesAny(["jitters", "crash", "heart racing", "sleeplessness"])) caffeineAvoidance += 2;
+
+    let stimTolerance = 11 - caffeineAvoidance;
+    if (caffeine === "high") stimTolerance += 2;
+    if (caffeine === "moderate") stimTolerance += 1;
+
+    return {
+      pumpDemand,
+      focusDemand,
+      energyDemand,
+      hydrationDemand,
+      enduranceDemand,
+      caffeineAvoidance: clamp(caffeineAvoidance, 1, 10),
+      stimTolerance: clamp(stimTolerance, 1, 10),
+      tingleAvoidance: hates.includes("beta-alanine tingles") ? 9 : 3,
+      crashAvoidance: hatesAny(["crash", "jitters", "heart racing", "sleeplessness"]) ? 9 : 4,
+      tasteSensitivity: hatesAny(["bad taste", "chalky texture", "nausea"]) ? 8 : 4,
+      sweetnessDemand: response.flavorProfile.sweetness,
+      sournessDemand: response.flavorProfile.sourness,
+      priceSensitivity: clamp(price <= 30 ? 9 : price <= 35 ? 7 : price <= 40 ? 5 : 3, 1, 10)
+    };
+  }
+
+  function buildResponse() {
+    const fd = new FormData(form);
+    const knowledge = Number(fd.get("knowledge") || 1);
+    const response = {
+      id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+      timestamp: new Date().toISOString(),
+      knowledge,
+      experienceWeight: Number((1 + knowledge * .25).toFixed(2)),
+      trainingFrequency: fd.get("trainingFrequency"),
+      trainingGoals: getChecked("trainingGoals"),
+      effects: getChecked("effects"),
+      scores: {
+        pump: Number(fd.get("pumpScore")),
+        focus: Number(fd.get("focusScore")),
+        energy: Number(fd.get("energyScore"))
+      },
+      caffeine: {
+        preference: fd.get("caffeinePreference"),
+        sensitivity: Number(fd.get("caffeineSensitivity"))
+      },
+      hates: getChecked("hates"),
+      flavors: getChecked("flavors"),
+      flavorProfile: {
+        sweetness: Number(fd.get("sweetness")),
+        sourness: Number(fd.get("sourness"))
+      },
+      currentBrand: String(fd.get("currentBrand") || "").trim(),
+      priceTarget: Number(fd.get("priceTarget")),
+      buyFrequency: fd.get("buyFrequency") || "",
+      switchReason: String(fd.get("switchReason") || "").trim(),
+      contact: String(fd.get("contact") || "").trim(),
+      userAgent: navigator.userAgent,
+      pageVersion: "2026-05-10-upgrade"
+    };
+
+    response.formulaSignals = computeFormulaSignals(response);
+    return response;
+  }
+
+  async function sendToSupabase(response) {
+    if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
+
+    const result = await fetch(`${SUPABASE_URL}/rest/v1/survey_responses`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_ANON_KEY,
+        "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify({ response })
+    });
+
+    if (!result.ok) throw new Error(await result.text());
+  }
+
+  function renderPreview() {
+    preview.textContent = JSON.stringify(getResponses(), null, 2);
+  }
+
+  function download(filename, text, type) {
+    const blob = new Blob([text], { type });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = filename;
+    anchor.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function toCSV(rows) {
+    const headers = [
+      "id", "timestamp", "knowledge", "experienceWeight", "trainingFrequency", "trainingGoals", "effects",
+      "pumpScore", "focusScore", "energyScore", "caffeinePreference", "caffeineSensitivity", "hates", "flavors",
+      "sweetness", "sourness", "currentBrand", "priceTarget", "buyFrequency", "switchReason", "contact",
+      "pumpDemand", "focusDemand", "energyDemand", "hydrationDemand", "enduranceDemand", "caffeineAvoidance",
+      "stimTolerance", "tingleAvoidance", "crashAvoidance", "tasteSensitivity", "sweetnessDemand",
+      "sournessDemand", "priceSensitivity"
+    ];
+
+    const escape = value => `"${String(value ?? "").replaceAll('"', '""')}"`;
+    const rowToFlat = row => ({
+      id: row.id,
+      timestamp: row.timestamp,
+      knowledge: row.knowledge,
+      experienceWeight: row.experienceWeight,
+      trainingFrequency: row.trainingFrequency,
+      trainingGoals: row.trainingGoals?.join("|"),
+      effects: row.effects?.join("|"),
+      pumpScore: row.scores?.pump,
+      focusScore: row.scores?.focus,
+      energyScore: row.scores?.energy,
+      caffeinePreference: row.caffeine?.preference,
+      caffeineSensitivity: row.caffeine?.sensitivity,
+      hates: row.hates?.join("|"),
+      flavors: row.flavors?.join("|"),
+      sweetness: row.flavorProfile?.sweetness,
+      sourness: row.flavorProfile?.sourness,
+      currentBrand: row.currentBrand,
+      priceTarget: row.priceTarget,
+      buyFrequency: row.buyFrequency,
+      switchReason: row.switchReason,
+      contact: row.contact,
+      pumpDemand: row.formulaSignals?.pumpDemand,
+      focusDemand: row.formulaSignals?.focusDemand,
+      energyDemand: row.formulaSignals?.energyDemand,
+      hydrationDemand: row.formulaSignals?.hydrationDemand,
+      enduranceDemand: row.formulaSignals?.enduranceDemand,
+      caffeineAvoidance: row.formulaSignals?.caffeineAvoidance,
+      stimTolerance: row.formulaSignals?.stimTolerance,
+      tingleAvoidance: row.formulaSignals?.tingleAvoidance,
+      crashAvoidance: row.formulaSignals?.crashAvoidance,
+      tasteSensitivity: row.formulaSignals?.tasteSensitivity,
+      sweetnessDemand: row.formulaSignals?.sweetnessDemand,
+      sournessDemand: row.formulaSignals?.sournessDemand,
+      priceSensitivity: row.formulaSignals?.priceSensitivity
+    });
+
+    return [headers.join(","), ...rows.map(row => {
+      const flat = rowToFlat(row);
+      return headers.map(header => escape(flat[header])).join(",");
+    })].join("\n");
+  }
+
+  function exportJson() {
+    download("preworkout-survey-responses.json", JSON.stringify(getResponses(), null, 2), "application/json");
+  }
+
+  function exportCsv() {
+    download("preworkout-survey-responses.csv", toCSV(getResponses()), "text/csv;charset=utf-8");
+  }
+
+  function updateProgress() {
+    const selects = [...form.querySelectorAll("select[required]")];
+    const filledSelects = selects.filter(select => select.value).length;
+    const requiredGroups = ["trainingGoals", "effects", "hates", "flavors"];
+    const checkedGroups = requiredGroups.filter(name => getChecked(name).length > 0).length;
+    const percent = Math.round(((filledSelects + checkedGroups) / (selects.length + requiredGroups.length)) * 100);
+    progress.style.width = `${Math.min(100, percent)}%`;
+  }
+
+  function validateChoiceGroups() {
+    const requiredGroups = [
+      ["trainingGoals", "Choose at least one training goal."],
+      ["effects", "Choose at least one effect."],
+      ["hates", "Choose at least one dealbreaker."],
+      ["flavors", "Choose at least one flavor."]
+    ];
+
+    const missing = requiredGroups.find(([name]) => getChecked(name).length === 0);
+    if (!missing) return true;
+
+    setStatus(missing[1], "warning");
+    document.querySelector(`input[name="${missing[0]}"]`)?.closest("fieldset")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    return false;
+  }
+
+  function setStatus(message, tone = "success") {
+    statusBox.textContent = message;
+    statusBox.style.display = "block";
+    statusBox.style.background = tone === "warning" ? "#fff5d7" : "#e9f7ee";
+    statusBox.style.borderColor = tone === "warning" ? "#c99218" : "#77aa8a";
+  }
+
+  function openAdminModal() {
+    passModal.style.display = "flex";
+    setTimeout(() => passInput.focus(), 40);
+  }
+
+  function closeAdminModal() {
+    passModal.style.display = "none";
+    passInput.value = "";
+  }
+
+  document.getElementById("adminOpen").addEventListener("click", openAdminModal);
+  document.getElementById("closeModal").addEventListener("click", closeAdminModal);
+  passModal.addEventListener("click", event => {
+    if (event.target === passModal) closeAdminModal();
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "`" || event.key === "~") openAdminModal();
+    if (event.key === "Escape" && passModal.style.display === "flex") closeAdminModal();
+  });
+
+  document.getElementById("unlockBtn").addEventListener("click", () => {
+    if (passInput.value.trim() !== ADMIN_PASSCODE) {
+      passInput.select();
+      return;
+    }
+    adminPanel.style.display = "block";
+    dataPanel.style.display = "block";
+    closeAdminModal();
+    adminPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  passInput.addEventListener("keydown", event => {
+    if (event.key === "Enter") document.getElementById("unlockBtn").click();
+  });
+
+  document.getElementById("lockAdmin").addEventListener("click", () => {
+    adminPanel.style.display = "none";
+    dataPanel.style.display = "none";
+  });
+
+  document.getElementById("saveAdmin").addEventListener("click", () => {
+    const settings = {
+      ...getSettings(),
+      brandName: document.getElementById("adminBrandName").value.trim() || DEFAULTS.brandName,
+      heroBadge: document.getElementById("adminBadge").value.trim() || DEFAULTS.heroBadge,
+      heroTitle: document.getElementById("adminHeroTitle").value.trim() || DEFAULTS.heroTitle,
+      heroHighlight: document.getElementById("adminHeroHighlight").value.trim() || DEFAULTS.heroHighlight,
+      heroText: document.getElementById("adminHeroText").value.trim() || DEFAULTS.heroText,
+      brands: uniqueLines("adminBrands"),
+      flavors: uniqueLines("adminFlavors"),
+      effects: uniqueLines("adminEffects"),
+      hates: uniqueLines("adminHates")
+    };
+
+    saveSettings(settings);
+    applySettings();
+    setStatus("Admin changes saved locally.");
+  });
+
+  document.getElementById("resetAdmin").addEventListener("click", () => {
+    if (!confirm("Reset admin copy and options?")) return;
+    localStorage.removeItem(SETTINGS_KEY);
+    applySettings();
+    setStatus("Admin settings reset.");
+  });
+
+  document.getElementById("clearResponses").addEventListener("click", () => {
+    if (!confirm("Clear locally stored survey responses on this browser?")) return;
+    saveResponses([]);
+    setStatus("Local responses cleared.");
+  });
+
+  document.getElementById("downloadJsonAdmin").addEventListener("click", exportJson);
+  document.getElementById("downloadCsvAdmin").addEventListener("click", exportCsv);
+  form.addEventListener("input", updateProgress);
+  form.addEventListener("change", updateProgress);
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!validateChoiceGroups()) return;
+
+    const response = buildResponse();
+    const responses = getResponses();
+    responses.push(response);
+    saveResponses(responses);
+
+    try {
+      await sendToSupabase(response);
+      setStatus("Submitted successfully. Thanks for helping build the formula.");
+    } catch (error) {
+      console.error(error);
+      setStatus("Saved locally. Cloud sync did not complete from this browser.", "warning");
+    }
+
+    form.reset();
+    bindRanges();
+    updateProgress();
+    statusBox.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  applySettings();
+  renderPreview();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life Cost Calculator</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0b0d;
+      --panel: #121418;
+      --panel-2: #171a20;
+      --line: rgba(255, 255, 255, .11);
+      --line-strong: rgba(255, 255, 255, .2);
+      --text: #f6f1e8;
+      --muted: #a7a39b;
+      --faint: #76726b;
+      --gold: #e6ba4f;
+      --mint: #69d3a3;
+      --blue: #78a7ff;
+      --rose: #f06f7f;
+      --ink: #0a0b0d;
+      --shadow: 0 22px 70px rgba(0, 0, 0, .42);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        linear-gradient(180deg, rgba(230, 186, 79, .09), rgba(10, 11, 13, 0) 340px),
+        linear-gradient(135deg, rgba(105, 211, 163, .08), rgba(120, 167, 255, .05) 36%, rgba(10, 11, 13, 0) 66%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      min-height: 42px;
+      border: 0;
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--ink);
+      background: var(--gold);
+      transition: transform .16s ease, border-color .16s ease, background .16s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    input {
+      width: 100%;
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #090a0c;
+      color: #fff;
+      outline: none;
+      padding: 12px 12px;
+      font-size: 16px;
+    }
+
+    input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(230, 186, 79, .12);
+    }
+
+    label {
+      display: block;
+      margin: 0 0 7px;
+      color: #d5d0c6;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 40px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: #14171c;
+      color: var(--gold);
+      font-weight: 950;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .brand span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .reset {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(330px, .9fr);
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 18px;
+    }
+
+    .intro {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(18, 20, 24, .78);
+      box-shadow: var(--shadow);
+      padding: clamp(22px, 4vw, 42px);
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 13px 0 16px;
+      font-size: clamp(44px, 7vw, 92px);
+      line-height: .88;
+      letter-spacing: 0;
+    }
+
+    .lede {
+      max-width: 650px;
+      margin: 0;
+      color: #c7c1b7;
+      font-size: clamp(17px, 2.2vw, 21px);
+      line-height: 1.45;
+    }
+
+    .signal {
+      display: grid;
+      align-content: space-between;
+      min-height: 100%;
+      border: 1px solid rgba(230, 186, 79, .28);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(140deg, rgba(230, 186, 79, .16), rgba(105, 211, 163, .08) 48%, rgba(120, 167, 255, .1)),
+        #111317;
+      padding: 24px;
+      overflow: hidden;
+    }
+
+    .signal p {
+      margin: 0;
+      color: #cbc5b9;
+      line-height: 1.45;
+    }
+
+    .signal-value {
+      margin-top: 28px;
+      font-size: clamp(48px, 8vw, 96px);
+      font-weight: 950;
+      line-height: .85;
+      color: #fff;
+    }
+
+    .signal-value span {
+      display: block;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(18, 20, 24, .9);
+      padding: 18px;
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      margin: 0;
+      color: #f8f1df;
+      font-size: 15px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field-grid .wide {
+      grid-column: 1 / -1;
+    }
+
+    .expense-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .expense-row {
+      display: grid;
+      grid-template-columns: minmax(95px, 1fr) minmax(86px, 112px) 42px;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .icon-button {
+      display: grid;
+      min-width: 42px;
+      padding: 0;
+      place-items: center;
+      background: #261014;
+      color: #ffd7dd;
+      border: 1px solid rgba(240, 111, 127, .34);
+    }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .preset {
+      min-height: 38px;
+      padding: 8px;
+      color: var(--text);
+      background: #191c22;
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .mode {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 5px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #090a0c;
+    }
+
+    .mode button {
+      min-height: 34px;
+      padding: 7px 10px;
+      color: var(--muted);
+      background: transparent;
+    }
+
+    .mode button.active {
+      color: var(--ink);
+      background: var(--gold);
+    }
+
+    .results {
+      display: grid;
+      gap: 18px;
+    }
+
+    .headline-panel {
+      border-color: rgba(230, 186, 79, .32);
+      background:
+        linear-gradient(180deg, rgba(230, 186, 79, .13), rgba(18, 20, 24, .92) 42%),
+        rgba(18, 20, 24, .92);
+    }
+
+    .headline {
+      margin: 0;
+      font-size: clamp(30px, 4.8vw, 58px);
+      font-weight: 950;
+      line-height: .98;
+      letter-spacing: 0;
+    }
+
+    .subline {
+      margin: 12px 0 0;
+      color: #c5bfb4;
+      font-size: 16px;
+      line-height: 1.48;
+    }
+
+    .meter-wrap {
+      margin-top: 20px;
+    }
+
+    .meter-labels {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .meter {
+      position: relative;
+      display: flex;
+      width: 100%;
+      height: 40px;
+      margin-top: 8px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #090a0c;
+    }
+
+    .meter-piece {
+      min-width: 2px;
+      height: 100%;
+    }
+
+    .meter-free {
+      flex: 1 1 auto;
+      min-width: 2px;
+      background:
+        linear-gradient(45deg, rgba(255,255,255,.04) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.04) 50%, rgba(255,255,255,.04) 75%, transparent 75%),
+        #171a20;
+      background-size: 14px 14px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat {
+      min-height: 106px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel-2);
+      padding: 14px;
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .stat strong {
+      display: block;
+      margin-top: 10px;
+      font-size: clamp(20px, 2.8vw, 30px);
+      line-height: 1;
+    }
+
+    .breakdown {
+      display: grid;
+      gap: 9px;
+    }
+
+    .breakdown-row {
+      display: grid;
+      grid-template-columns: 11px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      min-height: 50px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      padding-bottom: 9px;
+    }
+
+    .swatch {
+      width: 11px;
+      height: 32px;
+      border-radius: 4px;
+    }
+
+    .breakdown-row p {
+      margin: 0;
+      min-width: 0;
+      color: #f4efe5;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .breakdown-row span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .breakdown-row strong {
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .empty {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .purchase-result {
+      margin: 14px 0 0;
+      color: #fff;
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 950;
+      line-height: 1.05;
+    }
+
+    .mini-note {
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    @media (max-width: 940px) {
+      .hero,
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .signal {
+        min-height: 220px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .shell {
+        width: min(100% - 22px, 1180px);
+        padding-top: 14px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+      }
+
+      .reset {
+        min-width: 42px;
+        padding-inline: 10px;
+      }
+
+      .field-grid,
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .expense-row {
+        grid-template-columns: minmax(0, 1fr) 94px 42px;
+      }
+
+      .preset-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .breakdown-row {
+        grid-template-columns: 11px minmax(0, 1fr);
+      }
+
+      .breakdown-row strong {
+        grid-column: 2;
+        white-space: normal;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .field-grid,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 43px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark">LC</div>
+        <div>
+          <strong>Life Cost</strong>
+          <span>Private, local, brutally useful.</span>
+        </div>
+      </div>
+      <button class="reset" id="resetButton" title="Reset saved calculator">Reset</button>
+    </header>
+
+    <section class="hero">
+      <div class="intro">
+        <div class="eyebrow">Life Cost Calculator</div>
+        <h1>See what your life costs in work time.</h1>
+        <p class="lede">Drop in your pay, bills, and a maybe-bad purchase. The calculator turns dollars into days, hours, and the amount of your month that is still yours.</p>
+      </div>
+
+      <aside class="signal" aria-live="polite">
+        <p id="signalCopy">Start with your monthly take-home pay.</p>
+        <div class="signal-value" id="signalValue">--<span>free income</span></div>
+      </aside>
+    </section>
+
+    <section class="workspace">
+      <div class="stack">
+        <section class="panel">
+          <div class="panel-title">
+            <h2>Income</h2>
+          </div>
+
+          <div class="field-grid">
+            <div class="wide">
+              <label for="income">Monthly take-home pay</label>
+              <input id="income" type="text" inputmode="decimal" placeholder="3500" />
+            </div>
+            <div>
+              <label for="days">Work days / week</label>
+              <input id="days" type="text" inputmode="decimal" value="5" />
+            </div>
+            <div>
+              <label for="hours">Hours / day</label>
+              <input id="hours" type="text" inputmode="decimal" value="8" />
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <h2>Expenses</h2>
+            <button id="addExpenseButton">Add</button>
+          </div>
+
+          <div id="expenses" class="expense-list"></div>
+
+          <div class="row-actions">
+            <button class="ghost" id="sortButton">Sort biggest</button>
+            <button class="ghost" id="clearExpensesButton">Clear bills</button>
+          </div>
+
+          <div class="preset-grid" id="presets"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <h2>Before You Buy</h2>
+          </div>
+
+          <label for="purchase">Purchase price</label>
+          <input id="purchase" type="text" inputmode="decimal" placeholder="200" />
+          <p class="purchase-result" id="purchaseResult">Type a purchase amount.</p>
+          <p class="mini-note" id="purchaseNote">This uses your take-home hourly rate, so it hurts in the correct currency.</p>
+        </section>
+      </div>
+
+      <section class="results">
+        <section class="panel headline-panel">
+          <div class="panel-title">
+            <h2>Snapshot</h2>
+            <div class="mode" role="group" aria-label="Tone">
+              <button id="normalMode" class="active">Normal</button>
+              <button id="brutalMode">Brutal</button>
+            </div>
+          </div>
+
+          <p class="headline" id="headline">Enter your numbers.</p>
+          <p class="subline" id="subline">Rough guesses are fine. This is about perspective, not perfection.</p>
+
+          <div class="meter-wrap">
+            <div class="meter-labels">
+              <span>Monthly money map</span>
+              <span id="meterLabel">0% assigned</span>
+            </div>
+            <div class="meter" id="meter" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <section class="stats" aria-label="Calculated stats">
+          <div class="stat">
+            <span>Hourly</span>
+            <strong id="hourlyStat">$0</strong>
+          </div>
+          <div class="stat">
+            <span>Bills</span>
+            <strong id="billsStat">$0</strong>
+          </div>
+          <div class="stat">
+            <span>Left</span>
+            <strong id="leftStat">$0</strong>
+          </div>
+          <div class="stat">
+            <span>Runway</span>
+            <strong id="runwayStat">0d</strong>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <h2>Breakdown</h2>
+          </div>
+          <div class="breakdown" id="breakdown"></div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "life-cost-calculator-v2";
+    const WEEKS_PER_MONTH = 4.33;
+    const colors = ["#e6ba4f", "#69d3a3", "#78a7ff", "#f06f7f", "#b989ff", "#55c7d9", "#ff9f6e", "#9bd36a"];
+    const presets = [
+      ["Rent", 1200],
+      ["Car", 500],
+      ["Groceries", 450],
+      ["Phone", 80],
+      ["Internet", 70],
+      ["Gym", 50],
+      ["Streaming", 20],
+      ["Insurance", 180],
+      ["Debt", 250]
+    ];
+
+    const state = {
+      tone: "normal",
+      expenseId: 0,
+      expenses: []
+    };
+
+    const $ = (selector) => document.querySelector(selector);
+    const inputs = {
+      income: $("#income"),
+      days: $("#days"),
+      hours: $("#hours"),
+      purchase: $("#purchase")
+    };
+
+    function clampNumber(value, fallback = 0) {
+      const cleaned = String(value ?? "").replace(/[$,\s]/g, "");
+      const number = Number(cleaned);
+      return Number.isFinite(number) && number >= 0 ? number : fallback;
+    }
+
+    function money(value, digits = 0) {
+      return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: digits,
+        minimumFractionDigits: digits
+      }).format(clampNumber(value));
+    }
+
+    function hoursLabel(value) {
+      const hours = clampNumber(value);
+      if (hours < 8) return `${hours.toFixed(1)} hours`;
+      const days = hours / 8;
+      return `${days.toFixed(days >= 10 ? 0 : 1)} work days`;
+    }
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        inputs.income.value = saved.income ?? "";
+        inputs.days.value = saved.days ?? 5;
+        inputs.hours.value = saved.hours ?? 8;
+        inputs.purchase.value = saved.purchase ?? "";
+        state.tone = saved.tone || "normal";
+        state.expenses = Array.isArray(saved.expenses) ? saved.expenses : [];
+      } catch {
+        state.expenses = [];
+      }
+
+      if (!state.expenses.length) {
+        state.expenses = [
+          { name: "Car", amount: 500 },
+          { name: "Phone", amount: 80 },
+          { name: "Gym", amount: 50 }
+        ];
+      }
+    }
+
+    function saveState() {
+      const data = {
+        income: inputs.income.value,
+        days: inputs.days.value,
+        hours: inputs.hours.value,
+        purchase: inputs.purchase.value,
+        tone: state.tone,
+        expenses: readExpenseRows()
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function renderPresets() {
+      const wrap = $("#presets");
+      wrap.innerHTML = "";
+      presets.forEach(([name, amount]) => {
+        const button = document.createElement("button");
+        button.className = "preset";
+        button.type = "button";
+        button.textContent = name;
+        button.title = `Add ${name} at ${money(amount)}`;
+        button.addEventListener("click", () => addExpense(name, amount));
+        wrap.appendChild(button);
+      });
+    }
+
+    function renderExpenses() {
+      const wrap = $("#expenses");
+      wrap.innerHTML = "";
+      state.expenses.forEach((expense) => addExpenseRow(expense.name, expense.amount, false));
+      updateRemoveButtons();
+    }
+
+    function addExpenseRow(name = "", amount = "", shouldCalculate = true) {
+      const row = document.createElement("div");
+      row.className = "expense-row";
+      row.dataset.id = state.expenseId++;
+      row.innerHTML = `
+        <input class="expense-name" aria-label="Expense name" placeholder="Expense" value="">
+        <input class="expense-amount" aria-label="Monthly amount" type="text" inputmode="decimal" placeholder="0" value="">
+        <button class="icon-button remove-expense" type="button" title="Remove expense" aria-label="Remove expense">x</button>
+      `;
+
+      row.querySelector(".expense-name").value = name;
+      row.querySelector(".expense-amount").value = amount;
+      row.querySelector(".remove-expense").addEventListener("click", () => {
+        row.remove();
+        updateRemoveButtons();
+        calculate();
+      });
+
+      row.querySelectorAll("input").forEach((input) => input.addEventListener("input", calculate));
+      $("#expenses").appendChild(row);
+
+      if (shouldCalculate) calculate();
+    }
+
+    function addExpense(name = "", amount = "") {
+      addExpenseRow(name, amount);
+      updateRemoveButtons();
+      const rows = [...document.querySelectorAll(".expense-row")];
+      rows.at(-1)?.querySelector(".expense-name")?.focus();
+    }
+
+    function updateRemoveButtons() {
+      const buttons = document.querySelectorAll(".remove-expense");
+      buttons.forEach((button) => {
+        button.disabled = buttons.length <= 1;
+        button.style.opacity = buttons.length <= 1 ? ".42" : "1";
+      });
+    }
+
+    function readExpenseRows() {
+      return [...document.querySelectorAll(".expense-row")].map((row) => ({
+        name: row.querySelector(".expense-name").value.trim() || "Unnamed",
+        amount: clampNumber(row.querySelector(".expense-amount").value)
+      }));
+    }
+
+    function getUsefulExpenses() {
+      return readExpenseRows().filter((expense) => expense.amount > 0);
+    }
+
+    function setTone(tone) {
+      state.tone = tone;
+      $("#normalMode").classList.toggle("active", tone === "normal");
+      $("#brutalMode").classList.toggle("active", tone === "brutal");
+      calculate();
+    }
+
+    function calculate() {
+      const income = clampNumber(inputs.income.value);
+      const days = clampNumber(inputs.days.value, 5);
+      const hours = clampNumber(inputs.hours.value, 8);
+      const workHoursPerMonth = Math.max(days * hours * WEEKS_PER_MONTH, 0);
+      const hourly = income && workHoursPerMonth ? income / workHoursPerMonth : 0;
+      const expenses = getUsefulExpenses().sort((a, b) => b.amount - a.amount);
+      const totalExpenses = expenses.reduce((sum, expense) => sum + expense.amount, 0);
+      const leftover = income - totalExpenses;
+      const assignedPercent = income ? Math.min(999, (totalExpenses / income) * 100) : 0;
+      const freePercent = income ? Math.max(0, (leftover / income) * 100) : 0;
+      const weeklyExpenseDays = income && days ? (totalExpenses / income) * days : 0;
+      const runwayDays = totalExpenses ? Math.max(0, leftover / (totalExpenses / 30.44)) : 0;
+
+      if (!income) {
+        $("#headline").textContent = "Enter your numbers.";
+        $("#subline").textContent = "Rough guesses are fine. This is about perspective, not perfection.";
+        $("#signalCopy").textContent = "Start with your monthly take-home pay.";
+        $("#signalValue").innerHTML = "--<span>free income</span>";
+      } else if (state.tone === "brutal") {
+        $("#headline").textContent = `${weeklyExpenseDays.toFixed(1)} work days every week are already spoken for.`;
+        $("#subline").textContent = leftover >= 0
+          ? `You keep ${freePercent.toFixed(0)}% after bills. The rest leaves before you get emotionally attached.`
+          : `Your bills outrun your pay by ${money(Math.abs(leftover))} a month. That is the fire alarm.`;
+        $("#signalCopy").textContent = leftover >= 0 ? "Money that survives the month." : "Monthly shortfall.";
+        $("#signalValue").innerHTML = `${money(Math.abs(leftover))}<span>${leftover >= 0 ? "left over" : "over budget"}</span>`;
+      } else {
+        $("#headline").textContent = `Your bills cost ${weeklyExpenseDays.toFixed(1)} work days per week.`;
+        $("#subline").textContent = leftover >= 0
+          ? `After expenses, about ${freePercent.toFixed(0)}% of your take-home pay is still flexible.`
+          : `You are ${money(Math.abs(leftover))} over your monthly take-home pay.`;
+        $("#signalCopy").textContent = leftover >= 0 ? "Flexible money after recurring bills." : "Recurring bills exceed pay.";
+        $("#signalValue").innerHTML = `${money(Math.abs(leftover))}<span>${leftover >= 0 ? "left over" : "over budget"}</span>`;
+      }
+
+      $("#hourlyStat").textContent = hourly ? money(hourly, 2) : "$0";
+      $("#billsStat").textContent = money(totalExpenses);
+      $("#leftStat").textContent = leftover >= 0 ? money(leftover) : `-${money(Math.abs(leftover))}`;
+      $("#runwayStat").textContent = totalExpenses && leftover > 0 ? `${Math.round(runwayDays)}d` : "0d";
+      $("#meterLabel").textContent = `${assignedPercent.toFixed(0)}% assigned`;
+
+      drawMeter(expenses, income, totalExpenses);
+      drawBreakdown(expenses, income, days, hourly);
+      calculatePurchase(hourly);
+      saveState();
+    }
+
+    function drawMeter(expenses, income, totalExpenses) {
+      const meter = $("#meter");
+      meter.innerHTML = "";
+      if (!income && !totalExpenses) return;
+
+      const denominator = Math.max(income, totalExpenses, 1);
+      expenses.forEach((expense, index) => {
+        const piece = document.createElement("div");
+        piece.className = "meter-piece";
+        piece.style.width = `${(expense.amount / denominator) * 100}%`;
+        piece.style.background = colors[index % colors.length];
+        piece.title = `${expense.name}: ${money(expense.amount)}`;
+        meter.appendChild(piece);
+      });
+
+      if (income > totalExpenses) {
+        const free = document.createElement("div");
+        free.className = "meter-free";
+        free.title = `Left over: ${money(income - totalExpenses)}`;
+        meter.appendChild(free);
+      }
+    }
+
+    function drawBreakdown(expenses, income, days, hourly) {
+      const box = $("#breakdown");
+      box.innerHTML = "";
+
+      if (!expenses.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty";
+        empty.textContent = "Add a recurring bill to see what each one costs in hours and work days.";
+        box.appendChild(empty);
+        return;
+      }
+
+      expenses.forEach((expense, index) => {
+        const monthlyHours = hourly ? expense.amount / hourly : 0;
+        const weeklyDays = income && days ? (expense.amount / income) * days : 0;
+        const row = document.createElement("div");
+        row.className = "breakdown-row";
+        row.innerHTML = `
+          <div class="swatch" style="background: ${colors[index % colors.length]}"></div>
+          <p>${escapeHtml(expense.name)}<span>${hoursLabel(monthlyHours)} per month at your take-home rate</span></p>
+          <strong>${money(expense.amount)} / mo | ${weeklyDays.toFixed(2)}d/wk</strong>
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    function calculatePurchase(hourly) {
+      const purchase = clampNumber(inputs.purchase.value);
+      const result = $("#purchaseResult");
+      const note = $("#purchaseNote");
+
+      if (!purchase || !hourly) {
+        result.textContent = "Type a purchase amount.";
+        note.textContent = "This uses your take-home hourly rate, so it hurts in the correct currency.";
+        return;
+      }
+
+      const costHours = purchase / hourly;
+      const dailyHours = clampNumber(inputs.hours.value, 8) || 8;
+      const workDays = costHours / dailyHours;
+      result.textContent = state.tone === "brutal"
+        ? `That costs ${costHours.toFixed(1)} hours of your life.`
+        : `That costs about ${hoursLabel(costHours)}.`;
+      note.textContent = `${money(purchase)} equals ${workDays.toFixed(workDays >= 10 ? 0 : 1)} of your work days.`;
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[char]));
+    }
+
+    function sortExpenses() {
+      state.expenses = readExpenseRows().sort((a, b) => b.amount - a.amount);
+      renderExpenses();
+      calculate();
+    }
+
+    function clearExpenses() {
+      state.expenses = [{ name: "", amount: "" }];
+      renderExpenses();
+      calculate();
+    }
+
+    function resetAll() {
+      localStorage.removeItem(STORAGE_KEY);
+      inputs.income.value = "";
+      inputs.days.value = 5;
+      inputs.hours.value = 8;
+      inputs.purchase.value = "";
+      state.tone = "normal";
+      state.expenses = [
+        { name: "Car", amount: 500 },
+        { name: "Phone", amount: 80 },
+        { name: "Gym", amount: 50 }
+      ];
+      renderExpenses();
+      setTone("normal");
+    }
+
+    function bindEvents() {
+      Object.values(inputs).forEach((input) => input.addEventListener("input", calculate));
+      $("#addExpenseButton").addEventListener("click", () => addExpense());
+      $("#sortButton").addEventListener("click", sortExpenses);
+      $("#clearExpensesButton").addEventListener("click", clearExpenses);
+      $("#resetButton").addEventListener("click", resetAll);
+      $("#normalMode").addEventListener("click", () => setTone("normal"));
+      $("#brutalMode").addEventListener("click", () => setTone("brutal"));
+    }
+
+    loadState();
+    renderPresets();
+    renderExpenses();
+    bindEvents();
+    setTone(state.tone);
+  </script>
+</body>
+</html>

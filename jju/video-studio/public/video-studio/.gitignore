@@ -1,0 +1,6 @@
+projects/*.json
+audio/*
+renders/*
+!projects/.gitkeep
+!audio/.gitkeep
+!renders/.gitkeep

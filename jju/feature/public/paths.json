@@ -1,0 +1,3048 @@
+{
+  "generated": "2026-05-11T00:18:51.507845Z",
+  "generatedAt": "2026-05-11T00:18:51.507845Z",
+  "counts": {
+    "books": 312,
+    "series": 0,
+    "paths": 64,
+    "tagPaths": 65,
+    "recommendedSections": 7
+  },
+  "series": [],
+  "paths": [
+    {
+      "id": "101-the-core-courses",
+      "title": "101: The Core Courses",
+      "kind": "path",
+      "type": "path",
+      "level": "intermediate",
+      "description": "The clean introductory spine of JJ University: history, science, math, philosophy, religion, economics, government, psychology, and the hard subjects made readable.",
+      "tags": [],
+      "bookCount": 16,
+      "books": [
+        {
+          "id": "anatomy",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "biology",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "calculus",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "chemistry",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "economics",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "electricity",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "ethics",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "government",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "history",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "math",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "philosophy",
+          "order": 11,
+          "note": ""
+        },
+        {
+          "id": "physics",
+          "order": 12,
+          "note": ""
+        },
+        {
+          "id": "psychology",
+          "order": 13,
+          "note": ""
+        },
+        {
+          "id": "quantum",
+          "order": 14,
+          "note": ""
+        },
+        {
+          "id": "religion",
+          "order": 15,
+          "note": ""
+        },
+        {
+          "id": "science",
+          "order": 16,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "what-the-book-actually-says",
+      "title": "What the Book Actually Says",
+      "kind": "path",
+      "type": "path",
+      "level": "intermediate",
+      "description": "Direct guides through major scriptures and influential texts, focused on what the texts actually communicate rather than vague cultural assumptions.",
+      "tags": [],
+      "bookCount": 9,
+      "books": [
+        {
+          "id": "bible",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "bom",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "dianetics",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "gita",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "guru",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "kojiki",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "quran",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "talmud",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "tao",
+          "order": 9,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "exe-power-as-code",
+      "title": ".exe: Power as Code",
+      "kind": "path",
+      "type": "path",
+      "level": "intermediate",
+      "description": "Rulers, empires, and ideologies treated like executable programs that keep running through history.",
+      "tags": [],
+      "bookCount": 9,
+      "books": [
+        {
+          "id": "cyrus",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "ham",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "hochi",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "humans",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "mao",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "marx",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "nebu",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "sargon",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "tsar",
+          "order": 9,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "commanders-in-chief",
+      "title": "Commanders-in-Chief",
+      "kind": "path",
+      "type": "path",
+      "level": "intermediate",
+      "description": "The American presidency as biography, myth, power, and political system.",
+      "tags": [],
+      "bookCount": 13,
+      "books": [
+        {
+          "id": "burr",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "elections",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "fdr",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "george",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "gwb",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "jefferson",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "jfk",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "lincoln",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "nixon",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "obama",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "presidents",
+          "order": 11,
+          "note": ""
+        },
+        {
+          "id": "reagan",
+          "order": 12,
+          "note": ""
+        },
+        {
+          "id": "teddy",
+          "order": 13,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "calendar-chronicles",
+      "title": "Calendar Chronicles",
+      "kind": "path",
+      "type": "path",
+      "level": "intermediate",
+      "description": "The cultural history of holidays, rituals, seasonal myths, and the stories people repeat every year.",
+      "tags": [],
+      "bookCount": 3,
+      "books": [
+        {
+          "id": "halloween",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "xmas",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "thanksgiving",
+          "order": 3,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "corporate-machines",
+      "title": "Corporate Machines",
+      "kind": "path",
+      "type": "path",
+      "level": "intermediate",
+      "description": "Business, capitalism, brands, addiction, platforms, and the companies that shape ordinary life.",
+      "tags": [],
+      "bookCount": 19,
+      "books": [
+        {
+          "id": "corps",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "pyramid",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "credit",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "dollar",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "economics",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "campus",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "addiction",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "purdue",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "disney",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "bezos",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "zuck",
+          "order": 11,
+          "note": ""
+        },
+        {
+          "id": "thiel",
+          "order": 12,
+          "note": ""
+        },
+        {
+          "id": "nestle",
+          "order": 13,
+          "note": ""
+        },
+        {
+          "id": "nike",
+          "order": 14,
+          "note": ""
+        },
+        {
+          "id": "kfc",
+          "order": 15,
+          "note": ""
+        },
+        {
+          "id": "nintendo",
+          "order": 16,
+          "note": ""
+        },
+        {
+          "id": "steam",
+          "order": 17,
+          "note": ""
+        },
+        {
+          "id": "web",
+          "order": 18,
+          "note": ""
+        },
+        {
+          "id": "tiktok",
+          "order": 19,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "mind-and-human-behavior",
+      "title": "Mind and Human Behavior",
+      "kind": "path",
+      "type": "path",
+      "level": "intermediate",
+      "description": "Psychology, consciousness, addiction, attention, trust, behavior, and the weird machinery inside people.",
+      "tags": [],
+      "bookCount": 15,
+      "books": [
+        {
+          "id": "psychology",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "condition",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "brain",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "dopamine",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "sleep",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "tft",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "agency",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "dianetics",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "cult",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "casinos",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "tmts",
+          "order": 11,
+          "note": ""
+        },
+        {
+          "id": "tmk",
+          "order": 12,
+          "note": ""
+        },
+        {
+          "id": "drugs",
+          "order": 13,
+          "note": ""
+        },
+        {
+          "id": "caffeine",
+          "order": 14,
+          "note": ""
+        },
+        {
+          "id": "alcohol",
+          "order": 15,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "science-ladder",
+      "title": "Science Ladder",
+      "kind": "path",
+      "type": "path",
+      "level": "intermediate",
+      "description": "The science and mathematics spine from matter and life to physics, quantum theory, electricity, anatomy, and the cosmos.",
+      "tags": [],
+      "bookCount": 18,
+      "books": [
+        {
+          "id": "science",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "math",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "calculus",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "chemistry",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "biology",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "anatomy",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "physics",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "electricity",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "quantum",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "bang",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "relativity",
+          "order": 11,
+          "note": ""
+        },
+        {
+          "id": "einstein",
+          "order": 12,
+          "note": ""
+        },
+        {
+          "id": "planck",
+          "order": 13,
+          "note": ""
+        },
+        {
+          "id": "feynman",
+          "order": 14,
+          "note": ""
+        },
+        {
+          "id": "sagan",
+          "order": 15,
+          "note": ""
+        },
+        {
+          "id": "cancer",
+          "order": 16,
+          "note": ""
+        },
+        {
+          "id": "plants",
+          "order": 17,
+          "note": ""
+        },
+        {
+          "id": "bees",
+          "order": 18,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "empire-and-blood",
+      "title": "Empire and Blood",
+      "kind": "path",
+      "type": "path",
+      "level": "intermediate",
+      "description": "Conquerors, empires, colonialism, war, exploitation, borders, and the violence hidden inside maps.",
+      "tags": [],
+      "bookCount": 17,
+      "books": [
+        {
+          "id": "alexander",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "caesar",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "ramses",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "sargon",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "cyrus",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "nebu",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "genghis",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "tamerlane",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "charlemagne",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "columbus",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "congo",
+          "order": 11,
+          "note": ""
+        },
+        {
+          "id": "borders",
+          "order": 12,
+          "note": ""
+        },
+        {
+          "id": "crusades",
+          "order": 13,
+          "note": ""
+        },
+        {
+          "id": "ww1",
+          "order": 14,
+          "note": ""
+        },
+        {
+          "id": "churchill",
+          "order": 15,
+          "note": ""
+        },
+        {
+          "id": "stalin",
+          "order": 16,
+          "note": ""
+        },
+        {
+          "id": "putin",
+          "order": 17,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "philosophers-and-thinkers",
+      "title": "Philosophers and Thinkers",
+      "kind": "path",
+      "type": "path",
+      "level": "intermediate",
+      "description": "The thinkers shelf: ancient philosophy, modern thought, reason, doubt, ethics, and reality.",
+      "tags": [],
+      "bookCount": 13,
+      "books": [
+        {
+          "id": "philosophy",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "ethics",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "socrates",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "plato",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "aristotle",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "confucius",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "descartes",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "spinoza",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "voltaire",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "aquinas",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "watts",
+          "order": 11,
+          "note": ""
+        },
+        {
+          "id": "woke",
+          "order": 12,
+          "note": ""
+        },
+        {
+          "id": "thinkers",
+          "order": 13,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "artists-creatives-and-culture-makers",
+      "title": "Artists, Creatives, and Culture Makers",
+      "kind": "path",
+      "type": "path",
+      "level": "intermediate",
+      "description": "Painters, writers, performers, musicians, entertainment builders, and the cultural machines they created.",
+      "tags": [],
+      "bookCount": 14,
+      "books": [
+        {
+          "id": "leonardo",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "theboys",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "vangogh",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "mozart",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "lennon",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "kanye",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "taylor",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "burton",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "orwell",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "disney",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "cn",
+          "order": 11,
+          "note": ""
+        },
+        {
+          "id": "sitcoms",
+          "order": 12,
+          "note": ""
+        },
+        {
+          "id": "soaps",
+          "order": 13,
+          "note": ""
+        },
+        {
+          "id": "videogames",
+          "order": 14,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "america-as-a-system",
+      "title": "America as a System",
+      "kind": "path",
+      "type": "path",
+      "level": "intermediate",
+      "description": "American history as myth, law, race, business, religion, media, presidents, empire, and social control.",
+      "tags": [],
+      "bookCount": 20,
+      "books": [
+        {
+          "id": "history",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "1776",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "columbus",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "odd",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "race",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "rvb",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "rewrite",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "thanksgiving",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "fdr",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "jfk",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "reagan",
+          "order": 11,
+          "note": ""
+        },
+        {
+          "id": "obama",
+          "order": 12,
+          "note": ""
+        },
+        {
+          "id": "elections",
+          "order": 13,
+          "note": ""
+        },
+        {
+          "id": "electoral",
+          "order": 14,
+          "note": ""
+        },
+        {
+          "id": "fbi",
+          "order": 15,
+          "note": ""
+        },
+        {
+          "id": "cia",
+          "order": 16,
+          "note": ""
+        },
+        {
+          "id": "weed",
+          "order": 17,
+          "note": ""
+        },
+        {
+          "id": "schooled",
+          "order": 18,
+          "note": ""
+        },
+        {
+          "id": "campus",
+          "order": 19,
+          "note": ""
+        },
+        {
+          "id": "dayton",
+          "order": 20,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "understanding-power",
+      "title": "Understanding Power",
+      "kind": "path",
+      "type": "thematic",
+      "level": "starter",
+      "description": "A direct route through rulers, institutions, propaganda, money, corporations, bureaucracy, and the machines that keep people obedient.",
+      "tags": [
+        "Government & Politics",
+        "Propaganda & Social Control"
+      ],
+      "bookCount": 15,
+      "books": [
+        {
+          "id": "history",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "government",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "philosophy",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "ethics",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "agency",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "control",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "bure",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "pyramid",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "corps",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "credit",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "cia",
+          "order": 11,
+          "note": ""
+        },
+        {
+          "id": "fbi",
+          "order": 12,
+          "note": ""
+        },
+        {
+          "id": "orwell",
+          "order": 13,
+          "note": ""
+        },
+        {
+          "id": "stalin",
+          "order": 14,
+          "note": ""
+        },
+        {
+          "id": "putin",
+          "order": 15,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "empire-from-the-inside",
+      "title": "Empire From the Inside",
+      "kind": "path",
+      "type": "thematic",
+      "level": "intermediate",
+      "description": "A long arc of conquest, borders, colonialism, and the stories empires tell about themselves.",
+      "tags": [
+        "Colonialism & Empire"
+      ],
+      "bookCount": 16,
+      "books": [
+        {
+          "id": "egypt",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "sargon",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "cyrus",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "alexander",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "caesar",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "ramses",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "charlemagne",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "genghis",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "tamerlane",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "columbus",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "congo",
+          "order": 11,
+          "note": ""
+        },
+        {
+          "id": "borders",
+          "order": 12,
+          "note": ""
+        },
+        {
+          "id": "crusades",
+          "order": 13,
+          "note": ""
+        },
+        {
+          "id": "cuba",
+          "order": 14,
+          "note": ""
+        },
+        {
+          "id": "ww1",
+          "order": 15,
+          "note": ""
+        },
+        {
+          "id": "churchill",
+          "order": 16,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "the-propaganda-machine",
+      "title": "The Propaganda Machine",
+      "kind": "path",
+      "type": "thematic",
+      "level": "intermediate",
+      "description": "How belief gets manufactured by governments, companies, cults, media, schools, and platforms.",
+      "tags": [
+        "Propaganda & Social Control"
+      ],
+      "bookCount": 14,
+      "books": [
+        {
+          "id": "orwell",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "banned",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "cia",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "fbi",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "schooled",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "rewrite",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "web",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "tiktok",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "aitakeover",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "dianetics",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "cult",
+          "order": 11,
+          "note": ""
+        },
+        {
+          "id": "steam",
+          "order": 12,
+          "note": ""
+        },
+        {
+          "id": "corps",
+          "order": 13,
+          "note": ""
+        },
+        {
+          "id": "pyramid",
+          "order": 14,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "religion-without-the-fog",
+      "title": "Religion Without the Fog",
+      "kind": "path",
+      "type": "thematic",
+      "level": "starter",
+      "description": "A clean entry into world religions, scripture, doubt, mysticism, and what people actually believe.",
+      "tags": [
+        "Religion & Spirituality"
+      ],
+      "bookCount": 16,
+      "books": [
+        {
+          "id": "religion",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "believe",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "branches",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "bible",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "christianity",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "quran",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "islam",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "buddhism",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "buddha",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "gita",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "guru",
+          "order": 11,
+          "note": ""
+        },
+        {
+          "id": "tao",
+          "order": 12,
+          "note": ""
+        },
+        {
+          "id": "talmud",
+          "order": 13,
+          "note": ""
+        },
+        {
+          "id": "zoro",
+          "order": 14,
+          "note": ""
+        },
+        {
+          "id": "atheism",
+          "order": 15,
+          "note": ""
+        },
+        {
+          "id": "doubt",
+          "order": 16,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "scripture-shelf-what-the-texts-say",
+      "title": "Scripture Shelf: What the Texts Say",
+      "kind": "path",
+      "type": "thematic",
+      "level": "starter",
+      "description": "The scripture path in direct-reading mode.",
+      "tags": [
+        "Religion & Spirituality",
+        "World Religions"
+      ],
+      "bookCount": 9,
+      "books": [
+        {
+          "id": "bible",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "bom",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "dianetics",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "gita",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "guru",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "kojiki",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "quran",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "talmud",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "tao",
+          "order": 9,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "science-from-rock-to-reality",
+      "title": "Science From Rock to Reality",
+      "kind": "path",
+      "type": "thematic",
+      "level": "starter",
+      "description": "A readable climb from basic science into physics, life, consciousness, quantum theory, and cosmology.",
+      "tags": [
+        "Science History"
+      ],
+      "bookCount": 14,
+      "books": [
+        {
+          "id": "science",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "rock",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "chemistry",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "biology",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "anatomy",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "physics",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "electricity",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "quantum",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "bang",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "relativity",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "einstein",
+          "order": 11,
+          "note": ""
+        },
+        {
+          "id": "planck",
+          "order": 12,
+          "note": ""
+        },
+        {
+          "id": "feynman",
+          "order": 13,
+          "note": ""
+        },
+        {
+          "id": "sagan",
+          "order": 14,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "the-human-brain-trap",
+      "title": "The Human Brain Trap",
+      "kind": "path",
+      "type": "thematic",
+      "level": "starter",
+      "description": "Psychology, addiction, dopamine, belief, attention, behavior, and the systems built to exploit them.",
+      "tags": [
+        "Psychology & Human Behavior"
+      ],
+      "bookCount": 14,
+      "books": [
+        {
+          "id": "psychology",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "condition",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "brain",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "dopamine",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "fantasy",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "aitakeover",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "addiction",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "drugs",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "caffeine",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "alcohol",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "sleep",
+          "order": 11,
+          "note": ""
+        },
+        {
+          "id": "casinos",
+          "order": 12,
+          "note": ""
+        },
+        {
+          "id": "cult",
+          "order": 13,
+          "note": ""
+        },
+        {
+          "id": "tft",
+          "order": 14,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "money-is-fake-power-is-real",
+      "title": "Money Is Fake, Power Is Real",
+      "kind": "path",
+      "type": "thematic",
+      "level": "starter",
+      "description": "A path through money, credit, capitalism, corporations, economics, and the invisible rules of modern life.",
+      "tags": [
+        "Business & Economics",
+        "Capitalism & Corporations"
+      ],
+      "bookCount": 14,
+      "books": [
+        {
+          "id": "money",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "economics",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "dollar",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "credit",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "pyramid",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "corps",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "web",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "campus",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "addiction",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "purdue",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "bezos",
+          "order": 11,
+          "note": ""
+        },
+        {
+          "id": "zuck",
+          "order": 12,
+          "note": ""
+        },
+        {
+          "id": "thiel",
+          "order": 13,
+          "note": ""
+        },
+        {
+          "id": "nestle",
+          "order": 14,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "the-corporate-addiction-loop",
+      "title": "The Corporate Addiction Loop",
+      "kind": "path",
+      "type": "thematic",
+      "level": "intermediate",
+      "description": "How companies turn desire, pain, food, drugs, screens, debt, and identity into revenue.",
+      "tags": [
+        "Addiction & Substance Use",
+        "Consumer Culture"
+      ],
+      "bookCount": 14,
+      "books": [
+        {
+          "id": "addiction",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "alcohol",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "caffeine",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "drugs",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "dopamine",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "dietpop",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "biochemical",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "purdue",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "casinos",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "fantasy",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "tiktok",
+          "order": 11,
+          "note": ""
+        },
+        {
+          "id": "web",
+          "order": 12,
+          "note": ""
+        },
+        {
+          "id": "steam",
+          "order": 13,
+          "note": ""
+        },
+        {
+          "id": "credit",
+          "order": 14,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "ancient-world-starter-pack",
+      "title": "Ancient World Starter Pack",
+      "kind": "path",
+      "type": "thematic",
+      "level": "starter",
+      "description": "The old-world foundation: Egypt, Mesopotamia, Greece, Rome, ancient belief, rulers, law, and philosophy.",
+      "tags": [
+        "Ancient Civilizations"
+      ],
+      "bookCount": 13,
+      "books": [
+        {
+          "id": "egypt",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "pantheon",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "sargon",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "ham",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "cyrus",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "ramses",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "alexander",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "socrates",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "plato",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "aristotle",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "caesar",
+          "order": 11,
+          "note": ""
+        },
+        {
+          "id": "bible",
+          "order": 12,
+          "note": ""
+        },
+        {
+          "id": "zoro",
+          "order": 13,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "from-gods-to-god",
+      "title": "From Gods to God",
+      "kind": "path",
+      "type": "thematic",
+      "level": "intermediate",
+      "description": "The evolution of divine imagination, myth, scripture, monotheism, and organized belief.",
+      "tags": [
+        "Mythology & Ancient Beliefs"
+      ],
+      "bookCount": 11,
+      "books": [
+        {
+          "id": "pantheon",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "pantheon2",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "zoro",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "bible",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "branches",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "christianity",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "quran",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "islam",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "talmud",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "believe",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "religion",
+          "order": 11,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "the-cold-war-underneath-everything",
+      "title": "The Cold War Underneath Everything",
+      "kind": "path",
+      "type": "thematic",
+      "level": "intermediate",
+      "description": "The twentieth-century shadow system: communism, coups, agencies, nukes, Cuba, Russia, and the security state.",
+      "tags": [
+        "Cold War"
+      ],
+      "bookCount": 13,
+      "books": [
+        {
+          "id": "communism",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "marx",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "lenin",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "stalin",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "mao",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "cuba",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "cia",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "coups",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "fbi",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "nsa",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "mossad",
+          "order": 11,
+          "note": ""
+        },
+        {
+          "id": "nuclear",
+          "order": 12,
+          "note": ""
+        },
+        {
+          "id": "putin",
+          "order": 13,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "civil-rights-and-the-lie-of-freedom",
+      "title": "Civil Rights and the Lie of Freedom",
+      "kind": "path",
+      "type": "thematic",
+      "level": "intermediate",
+      "description": "Race, slavery, exclusion, civil rights, American mythology, and the gap between the promise and the system.",
+      "tags": [
+        "Civil Rights & Social Justice"
+      ],
+      "bookCount": 12,
+      "books": [
+        {
+          "id": "1776",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "columbus",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "odd",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "race",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "rvb",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "rewrite",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "thanksgiving",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "fbi",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "harriet",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "malcolm",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "obama",
+          "order": 11,
+          "note": ""
+        },
+        {
+          "id": "weed",
+          "order": 12,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "the-hidden-state",
+      "title": "The Hidden State",
+      "kind": "path",
+      "type": "thematic",
+      "level": "advanced",
+      "description": "Agencies, surveillance, secrets, coups, nuclear fear, cover-ups, and the machinery behind public reality.",
+      "tags": [
+        "Espionage & Intelligence",
+        "Conspiracy & Cover-ups"
+      ],
+      "bookCount": 11,
+      "books": [
+        {
+          "id": "cia",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "fbi",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "nsa",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "mossad",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "coups",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "mkultra",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "aliens",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "nuclear",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "jfk",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "putin",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "soros",
+          "order": 11,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "the-modern-tech-brain",
+      "title": "The Modern Tech Brain",
+      "kind": "path",
+      "type": "thematic",
+      "level": "starter",
+      "description": "Technology, platforms, AI, phones, social media, founders, dopamine, and the internet as environment.",
+      "tags": [
+        "Digital Culture & Technology"
+      ],
+      "bookCount": 14,
+      "books": [
+        {
+          "id": "ai",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "aitakeover",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "phone",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "web",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "tiktok",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "zuck",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "bezos",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "thiel",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "jobs",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "gates",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "musk",
+          "order": 11,
+          "note": ""
+        },
+        {
+          "id": "nintendo",
+          "order": 12,
+          "note": ""
+        },
+        {
+          "id": "steam",
+          "order": 13,
+          "note": ""
+        },
+        {
+          "id": "dopamine",
+          "order": 14,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "war-is-the-engine",
+      "title": "War Is the Engine",
+      "kind": "path",
+      "type": "thematic",
+      "level": "intermediate",
+      "description": "War as state-building, empire-making, myth-making, and political technology.",
+      "tags": [
+        "War & Conflict",
+        "Military History"
+      ],
+      "bookCount": 11,
+      "books": [
+        {
+          "id": "alexander",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "caesar",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "ramses",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "genghis",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "tamerlane",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "crusades",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "ww1",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "churchill",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "stalin",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "nuclear",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "syria",
+          "order": 11,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "the-philosophy-ladder",
+      "title": "The Philosophy Ladder",
+      "kind": "path",
+      "type": "thematic",
+      "level": "starter",
+      "description": "A direct climb through philosophy from ancient ethics and reason into doubt, freedom, God, politics, and modern thought.",
+      "tags": [
+        "Philosophy"
+      ],
+      "bookCount": 12,
+      "books": [
+        {
+          "id": "philosophy",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "ethics",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "socrates",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "plato",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "aristotle",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "confucius",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "aquinas",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "descartes",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "spinoza",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "voltaire",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "agency",
+          "order": 11,
+          "note": ""
+        },
+        {
+          "id": "tft",
+          "order": 12,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "the-biography-spine",
+      "title": "The Biography Spine",
+      "kind": "path",
+      "type": "thematic",
+      "level": "starter",
+      "description": "A broad path through the people who bent history, science, culture, politics, business, and belief.",
+      "tags": [
+        "Biography"
+      ],
+      "bookCount": 16,
+      "books": [
+        {
+          "id": "alexander",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "caesar",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "aristotle",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "buddha",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "confucius",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "charlemagne",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "columbus",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "darwin",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "edison",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "tesla",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "einstein",
+          "order": 11,
+          "note": ""
+        },
+        {
+          "id": "churchill",
+          "order": 12,
+          "note": ""
+        },
+        {
+          "id": "fdr",
+          "order": 13,
+          "note": ""
+        },
+        {
+          "id": "jobs",
+          "order": 14,
+          "note": ""
+        },
+        {
+          "id": "zuck",
+          "order": 15,
+          "note": ""
+        },
+        {
+          "id": "taylor",
+          "order": 16,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "dictators-as-people",
+      "title": "Dictators as People",
+      "kind": "path",
+      "type": "thematic",
+      "level": "intermediate",
+      "description": "Biographies of power turning into control, terror, cult, and state machinery.",
+      "tags": [
+        "Biography",
+        "Authoritarianism & Dictatorship"
+      ],
+      "bookCount": 16,
+      "books": [
+        {
+          "id": "caesar",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "cyrus",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "nero",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "mussolini",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "rasputin",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "kim",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "napoleon",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "tsar",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "adolf",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "lenin",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "mao",
+          "order": 11,
+          "note": ""
+        },
+        {
+          "id": "orwell",
+          "order": 12,
+          "note": ""
+        },
+        {
+          "id": "putin",
+          "order": 13,
+          "note": ""
+        },
+        {
+          "id": "stalin",
+          "order": 14,
+          "note": ""
+        },
+        {
+          "id": "kaiser",
+          "order": 15,
+          "note": ""
+        },
+        {
+          "id": "tyrants",
+          "order": 16,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "the-environmental-wake-up",
+      "title": "The Environmental Wake-Up",
+      "kind": "path",
+      "type": "thematic",
+      "level": "starter",
+      "description": "Nature, extraction, food, plastic, climate, animals, Antarctica, and the corporate systems behind environmental collapse.",
+      "tags": [
+        "Environmental Issues"
+      ],
+      "bookCount": 10,
+      "books": [
+        {
+          "id": "bees",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "plants",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "famine",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "plastic",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "warming",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "antarctica",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "corps",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "nestle",
+          "order": 8,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "the-people-who-built-the-machine",
+      "title": "The People Who Built the Machine",
+      "kind": "path",
+      "type": "thematic",
+      "level": "intermediate",
+      "description": "Founders, financiers, moguls, and business figures as engines of modern life.",
+      "tags": [
+        "Biography",
+        "Business & Economics"
+      ],
+      "bookCount": 12,
+      "books": [
+        {
+          "id": "mansu",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "edison",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "soros",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "scientology",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "bezos",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "disney",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "gates",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "musk",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "google",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "thiel",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "zuck",
+          "order": 11,
+          "note": ""
+        },
+        {
+          "id": "jobs",
+          "order": 12,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "the-people-who-changed-reality",
+      "title": "The People Who Changed Reality",
+      "kind": "path",
+      "type": "thematic",
+      "level": "intermediate",
+      "description": "Scientists, inventors, and thinkers whose lives changed what humans thought was possible.",
+      "tags": [
+        "Biography",
+        "Science History"
+      ],
+      "bookCount": 18,
+      "books": [
+        {
+          "id": "psychology",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "quantum",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "aristotle",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "galileo",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "leonardo",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "thinkers",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "darwin",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "descartes",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "edison",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "franklin",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "isaac",
+          "order": 11,
+          "note": ""
+        },
+        {
+          "id": "sagan",
+          "order": 12,
+          "note": ""
+        },
+        {
+          "id": "einstein",
+          "order": 13,
+          "note": ""
+        },
+        {
+          "id": "freud",
+          "order": 14,
+          "note": ""
+        },
+        {
+          "id": "feynman",
+          "order": 15,
+          "note": ""
+        },
+        {
+          "id": "hawking",
+          "order": 16,
+          "note": ""
+        },
+        {
+          "id": "planck",
+          "order": 17,
+          "note": ""
+        },
+        {
+          "id": "tesla",
+          "order": 18,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "reality-gets-weird",
+      "title": "Reality Gets Weird",
+      "kind": "path",
+      "type": "thematic",
+      "level": "intermediate",
+      "description": "Physics and cosmology as a ladder from electricity and relativity to quantum weirdness and the Big Bang.",
+      "tags": [
+        "Science History",
+        "Physics & Cosmology"
+      ],
+      "bookCount": 14,
+      "books": [
+        {
+          "id": "electricity",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "physics",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "quantum",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "galileo",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "thinkers",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "isaac",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "sagan",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "relativity",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "nuclear",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "einstein",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "feynman",
+          "order": 11,
+          "note": ""
+        },
+        {
+          "id": "hawking",
+          "order": 12,
+          "note": ""
+        },
+        {
+          "id": "planck",
+          "order": 13,
+          "note": ""
+        },
+        {
+          "id": "tesla",
+          "order": 14,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    }
+  ],
+  "tagPaths": [
+    {
+      "id": "tag-espionage-intelligence",
+      "title": "Espionage & Intelligence",
+      "kind": "tagPath",
+      "type": "thematic",
+      "level": "starter",
+      "description": "A curated reading order for the Espionage & Intelligence shelf, using every relevant book as a guided topic route instead of a random filter.",
+      "tags": [
+        "Espionage & Intelligence"
+      ],
+      "bookCount": 10,
+      "books": [
+        {
+          "id": "cuba",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "hochi",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "mkultra",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "mossad",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "coups",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "cia",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "fbi",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "aliens",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "putin",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "nsa",
+          "order": 10,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    },
+    {
+      "id": "tag-political-economy",
+      "title": "Political Economy",
+      "kind": "tagPath",
+      "type": "thematic",
+      "level": "starter",
+      "description": "A curated reading order for the Political Economy shelf, using every relevant book as a guided topic route instead of a random filter.",
+      "tags": [
+        "Political Economy"
+      ],
+      "bookCount": 15,
+      "books": [
+        {
+          "id": "economics",
+          "order": 1,
+          "note": ""
+        },
+        {
+          "id": "money",
+          "order": 2,
+          "note": ""
+        },
+        {
+          "id": "georgism",
+          "order": 3,
+          "note": ""
+        },
+        {
+          "id": "lobbied",
+          "order": 4,
+          "note": ""
+        },
+        {
+          "id": "saudi",
+          "order": 5,
+          "note": ""
+        },
+        {
+          "id": "pyramid",
+          "order": 6,
+          "note": ""
+        },
+        {
+          "id": "soros",
+          "order": 7,
+          "note": ""
+        },
+        {
+          "id": "dollar",
+          "order": 8,
+          "note": ""
+        },
+        {
+          "id": "nixon",
+          "order": 9,
+          "note": ""
+        },
+        {
+          "id": "reagan",
+          "order": 10,
+          "note": ""
+        },
+        {
+          "id": "marx",
+          "order": 11,
+          "note": ""
+        },
+        {
+          "id": "gig",
+          "order": 12,
+          "note": ""
+        },
+        {
+          "id": "rewrite",
+          "order": 13,
+          "note": ""
+        },
+        {
+          "id": "corps",
+          "order": 14,
+          "note": ""
+        },
+        {
+          "id": "web",
+          "order": 15,
+          "note": ""
+        }
+      ],
+      "deleted": false
+    }
+  ],
+  "recommendedReading": []
+}

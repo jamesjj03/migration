@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Featured Curator Lab Easy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+:root{--bg:#0b0b0d;--panel:#17171b;--panel2:#222229;--text:#f6f1e8;--muted:#aaa29a;--line:#34323a;--red:#d63a30;--gold:#d7a84f;--green:#19a974}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#070708,#17141a);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:rgba(11,11,13,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 18px;display:flex;gap:16px;justify-content:space-between;align-items:center}
+h1{margin:0;font-size:28px;letter-spacing:-.04em}.sub{color:var(--muted);font-size:13px;margin-top:2px}
+main{display:grid;grid-template-columns:350px 1fr 370px;gap:14px;padding:14px}.card{background:rgba(23,23,27,.9);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.side,.detail{padding:15px;height:calc(100vh - 88px);overflow:auto}.list{height:calc(100vh - 88px);overflow:auto}
+label{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin:13px 0 6px}
+input,textarea{width:100%;background:#0f0f12;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 11px;font-size:14px;outline:none}textarea{min-height:95px;resize:vertical}
+button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-weight:850;cursor:pointer}button:hover{border-color:var(--gold)}.primary{background:var(--red);border-color:var(--red)}.gold{background:rgba(215,168,79,.16);border-color:rgba(215,168,79,.55)}.green{background:rgba(25,169,116,.16);border-color:rgba(25,169,116,.55)}
+.row{display:grid;grid-template-columns:60px 58px 1fr auto;gap:11px;align-items:center;border-bottom:1px solid var(--line);padding:9px 12px;cursor:pointer}.row:hover,.row.active{background:rgba(215,168,79,.08)}
+.rank{font-size:19px;font-weight:950;color:var(--gold);text-align:center}.cover{width:50px;height:74px;background:#111;border-radius:7px;object-fit:cover;border:1px solid #333}.title{font-weight:950;font-size:16px}.meta{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:680px}
+.controls{display:flex;gap:6px;flex-wrap:wrap}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.stat{background:#101014;border:1px solid var(--line);border-radius:14px;padding:9px}.stat strong{font-size:19px}.tiny{font-size:12px;color:var(--muted)}.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 8px;font-size:12px;color:var(--muted);margin:2px}.score{font-weight:950;color:var(--green)}
+.good{color:var(--green)}.bad{color:#ff6b60}
+@media(max-width:1120px){main{grid-template-columns:1fr}.side,.list,.detail{height:auto;max-height:none}}
+</style>
+</head>
+<body>
+<header>
+<div><h1>Featured Curator Lab</h1><div class="sub">Actual storefront order. EPUB text + covers when Claude runs. Never edits books.json.</div></div>
+<div class="controls">
+<button onclick="exportLocal()">Export browser featured.json</button>
+<button onclick="saveServer(false)" class="gold">Save to output</button>
+<button onclick="saveServer(true)" class="green">Write public/featured.json</button>
+<a href="/api/download-featured"><button class="primary">Download saved</button></a>
+</div>
+</header>
+
+<main>
+<section class="card side">
+<label>Public folder path</label>
+<input id="publicDir" value="public" />
+<div class="controls" style="margin-top:8px">
+<button onclick="checkAssets()">Check assets</button>
+<button onclick="autoLoad()" class="primary">Auto-load public/books.json</button>
+</div>
+<div id="assetBox" class="tiny" style="margin-top:8px">Asset status not checked.</div>
+
+<label>Or manually load books.json</label>
+<input id="booksFile" type="file" accept=".json" />
+<label>Optional featured.json</label>
+<input id="featuredFile" type="file" accept=".json" />
+<button onclick="loadFiles()" class="gold" style="margin-top:8px;width:100%">Load selected files</button>
+
+<label>Search</label>
+<input id="search" placeholder="title, id, tag..." oninput="render()" />
+
+<div class="grid2" style="margin-top:12px">
+<div class="stat"><div class="tiny">Books</div><strong id="bookCount">0</strong></div>
+<div class="stat"><div class="tiny">Selected</div><strong id="selectedRank">—</strong></div>
+</div>
+
+<label>Jump selected to rank</label>
+<div class="grid2"><input id="jumpRank" type="number" min="1" value="1" /><button onclick="jumpSelected()">Move</button></div>
+
+<label>Smart move amount</label>
+<div class="grid2"><input id="moveAmount" type="number" min="1" value="25" /><div class="controls"><button onclick="moveSelected(-getMoveAmount())">Up</button><button onclick="moveSelected(getMoveAmount())">Down</button></div></div>
+
+<label>Claude instructions</label>
+<textarea id="instructions">Rank for a featured storefront, not abstract philosophy. Prioritize reader-facing flagship books, strong titles, strong covers, broad appeal, educational value, and books that make someone want to keep browsing. Do not over-rank Agency, AI Takeover, Web We Live In, Imagination, or Materialism.</textarea>
+
+<label>Claude settings</label>
+<div class="grid2"><input id="sampleChars" type="number" value="30000" min="1000" /><input id="model" value="claude-3-5-sonnet-20241022" /></div>
+
+<label>Easy buttons</label>
+<div class="grid2">
+<button onclick="runClaude(5)" class="green">Run 5-book test</button>
+<button onclick="runClaude(0)" class="primary">Run full catalog</button>
+</div>
+<div class="tiny" style="margin-top:6px">Full catalog can cost money and take a while. Test 5 first.</div>
+<div id="status" class="tiny" style="margin-top:10px">Idle.</div>
+</section>
+
+<section class="card list"><div id="bookList"></div></section>
+<section class="card detail"><div id="detailBox"><p class="tiny">Load books and select one.</p></div></section>
+</main>
+
+<script>
+let books=[], order=[], selectedId=null, claudeResults={};
+function normalizeBook(b){return{id:String(b.id||"").trim(),title:String(b.title||b.id||"Untitled"),series:String(b.series||""),status:String(b.status||"unknown"),tags:Array.isArray(b.tags)?b.tags.map(String):[],coverFile:b.coverFile||b.cover||`${b.id}.jpg`,bookFile:b.bookFile||b.epub||`${b.id}.epub`,description:String(b.description||"")}}
+function bookMap(){return new Map(books.map(b=>[b.id,b]))}
+function orderedBooks(){const map=bookMap(),seen=new Set(),out=[];for(const id of order){const b=map.get(id);if(b&&!seen.has(id)){out.push(b);seen.add(id)}}for(const b of books)if(!seen.has(b.id))out.push(b);return out}
+async function checkAssets(){const pd=document.getElementById("publicDir").value||"public";const res=await fetch(`/api/asset-status?publicDir=${encodeURIComponent(pd)}`);const s=await res.json();document.getElementById("assetBox").innerHTML=`
+<div>Public: <b class="${s.hasPublic?'good':'bad'}">${s.hasPublic}</b></div>
+<div>books.json: <b class="${s.hasBooksJson?'good':'bad'}">${s.hasBooksJson}</b></div>
+<div>books folder: <b class="${s.hasBooksDir?'good':'bad'}">${s.hasBooksDir}</b> (${s.epubCount})</div>
+<div>covers folder: <b class="${s.hasCoversDir?'good':'bad'}">${s.hasCoversDir}</b> (${s.coverCount})</div>
+<div>featured.json: <b>${s.hasFeaturedJson}</b></div>
+<div>Claude key: <b class="${s.hasAnthropicKey?'good':'bad'}">${s.hasAnthropicKey}</b></div>
+<div>${s.publicDir}</div>`}
+async function autoLoad(){const publicDir=document.getElementById("publicDir").value||"public";const res=await fetch("/api/auto-load",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({publicDir})});const data=await res.json();if(!res.ok)return alert(data.error||"Auto-load failed");books=data.books.map(normalizeBook);order=data.order;selectedId=order[0]||books[0]?.id||null;document.getElementById("status").textContent=`Loaded ${books.length} books from ${data.source}`;render();checkAssets()}
+async function loadFiles(){const bf=document.getElementById("booksFile").files[0],ff=document.getElementById("featuredFile").files[0];if(!bf)return alert("Load books.json first.");const fd=new FormData();fd.append("books",bf);if(ff)fd.append("featured",ff);const res=await fetch("/api/load-books",{method:"POST",body:fd});const data=await res.json();if(!res.ok)return alert(data.error||"Load failed");books=data.books.map(normalizeBook);order=data.order;selectedId=order[0]||books[0]?.id||null;render()}
+function selectBook(id){selectedId=id;const rank=orderedBooks().findIndex(b=>b.id===id)+1;document.getElementById("jumpRank").value=rank;render()}
+function moveId(id,targetIndex){const arr=orderedBooks();const i=arr.findIndex(b=>b.id===id);if(i<0)return;const[item]=arr.splice(i,1);const safe=Math.max(0,Math.min(targetIndex,arr.length));arr.splice(safe,0,item);order=arr.map(b=>b.id);selectedId=id;document.getElementById("jumpRank").value=safe+1;render()}
+function getMoveAmount(){return Math.max(1,Number(document.getElementById("moveAmount").value||1))}
+function moveSelected(delta){if(!selectedId)return;const i=orderedBooks().findIndex(b=>b.id===selectedId);moveId(selectedId,i+delta)}
+function jumpSelected(){if(!selectedId)return;moveId(selectedId,Number(document.getElementById("jumpRank").value||1)-1)}
+function exportLocal(){const blob=new Blob([JSON.stringify(orderedBooks().map(b=>b.id),null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="featured.json";a.click();URL.revokeObjectURL(url)}
+async function saveServer(writeToPublic){const res=await fetch("/api/save-featured",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order:orderedBooks().map(b=>b.id),publicDir:document.getElementById("publicDir").value||"public",writeToPublic})});const data=await res.json();if(!res.ok)return alert(data.error||"Save failed");document.getElementById("status").textContent=`Saved ${data.count} IDs to ${data.path}`}
+async function runClaude(limit){if(!books.length)return alert("Load books first.");if(limit===0&&!confirm("Run Claude on the FULL catalog? This can take a long time and cost money. Test 5 first if unsure."))return;document.getElementById("status").textContent=limit?`Running Claude on ${limit} books...`:"Running Claude on FULL catalog...";const res=await fetch("/api/claude-rank",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order:orderedBooks().map(b=>b.id),limit,sampleChars:Number(document.getElementById("sampleChars").value||30000),publicDir:document.getElementById("publicDir").value||"public",model:document.getElementById("model").value,instructions:document.getElementById("instructions").value,useCovers:true})});const data=await res.json();if(!res.ok){document.getElementById("status").textContent=data.error||"Claude failed.";return}order=data.order;claudeResults={};for(const r of data.results)claudeResults[r.id]=r;selectedId=data.order[0]||selectedId;document.getElementById("status").textContent=`Claude ranked ${data.results.length} books and saved output featured.json.`;render()}
+function render(){const q=document.getElementById("search").value.toLowerCase().trim();const arr=orderedBooks();document.getElementById("bookCount").textContent=books.length;const sr=arr.findIndex(b=>b.id===selectedId)+1;document.getElementById("selectedRank").textContent=sr||"—";const filtered=q?arr.filter(b=>`${b.id} ${b.title} ${b.series} ${b.tags.join(" ")}`.toLowerCase().includes(q)):arr;document.getElementById("bookList").innerHTML=filtered.map(b=>{const rank=arr.findIndex(x=>x.id===b.id)+1,score=claudeResults[b.id]?.totalScore;return`<div class="row ${b.id===selectedId?"active":""}" onclick="selectBook('${js(b.id)}')"><div class="rank">${rank}</div><img class="cover" src="/covers/${escAttr(b.coverFile)}" onerror="this.style.opacity=.15"/><div><div class="title">${esc(b.title)}</div><div class="meta">${esc(b.id)} | ${esc(b.status)} | ${esc(b.tags.slice(0,4).join(", "))}</div></div><div class="controls" onclick="event.stopPropagation()">${score?`<span class="score">${score}</span>`:""}<button onclick="moveId('${js(b.id)}',0)">Top</button><button onclick="moveId('${js(b.id)}',${rank-2})">↑</button><button onclick="moveId('${js(b.id)}',${rank})">↓</button></div></div>`}).join("");const b=arr.find(x=>x.id===selectedId);if(!b)return;const r=claudeResults[b.id];document.getElementById("detailBox").innerHTML=`<img src="/covers/${escAttr(b.coverFile)}" onerror="this.style.display='none'" style="width:170px;border-radius:12px;border:1px solid var(--line)"/><h2>${esc(b.title)}</h2><p class="tiny">#${sr} | ${esc(b.id)} | ${esc(b.status)}</p><p>${b.tags.map(t=>`<span class="pill">${esc(t)}</span>`).join("")}</p><p class="tiny">Cover: ${esc(b.coverFile||"")}</p><p class="tiny">EPUB: ${esc(b.bookFile||"")}</p>${b.description?`<p>${esc(b.description)}</p>`:""}${r?`<hr style="border-color:var(--line);margin:16px 0"/><h3>Claude ranking</h3><p><strong>Total:</strong> <span class="score">${r.totalScore}</span></p><p>${esc(r.rankReason||"")}</p><p class="tiny">${esc(r.concerns||"")}</p><p class="tiny">Text chars sent: ${r.textCharsSent} | Cover sent: ${r.coverSent} | Chapters found: ${r.chaptersFound}</p>`:`<p class="tiny">No Claude score yet.</p>`}`}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+function escAttr(s){return encodeURIComponent(String(s??"")).replace(/%2F/g,"/")}
+function js(s){return String(s??"").replace(/\\/g,"\\\\").replace(/'/g,"\\'")}
+checkAssets();
+</script>
+</body>
+</html>

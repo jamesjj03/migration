@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>JJU Path Generator</title>
+<style>
+  :root {
+    --bg: #09090b;
+    --surface: #111113;
+    --surface2: #18181b;
+    --border: #27272a;
+    --border2: #3f3f46;
+    --gold: #e2b95a;
+    --gold2: #c49a38;
+    --gold-dim: rgba(226,185,90,.12);
+    --blue: #60a5fa;
+    --blue-dim: rgba(96,165,250,.12);
+    --purple: #a78bfa;
+    --purple-dim: rgba(167,139,250,.12);
+    --green: #4ade80;
+    --green-dim: rgba(74,222,128,.12);
+    --red: #f87171;
+    --red-dim: rgba(248,113,113,.12);
+    --amber: #fbbf24;
+    --text: #fafaf9;
+    --text2: #a1a1aa;
+    --text3: #71717a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Georgia', serif;
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── LAYOUT ── */
+  .shell { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+
+  .sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 24px 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar-logo {
+    padding: 0 20px 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  .sidebar-logo h1 {
+    font-size: 18px;
+    color: var(--gold);
+    letter-spacing: -.3px;
+    font-style: italic;
+  }
+
+  .sidebar-logo p { font-size: 11px; color: var(--text3); margin-top: 2px; font-family: monospace; }
+
+  .nav-section { padding: 0 12px; margin-bottom: 8px; }
+  .nav-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text3); padding: 0 8px; margin-bottom: 6px; font-family: monospace; }
+
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px; border-radius: 8px;
+    font-size: 13px; color: var(--text2);
+    cursor: pointer; border: none; background: none;
+    width: 100%; text-align: left;
+    transition: background .15s, color .15s;
+    font-family: inherit;
+  }
+  .nav-item:hover { background: var(--surface2); color: var(--text); }
+  .nav-item.active { background: var(--gold-dim); color: var(--gold); }
+  .nav-item .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--border2); flex-shrink: 0;
+    transition: background .15s;
+  }
+  .nav-item.done .dot { background: var(--green); }
+  .nav-item.active .dot { background: var(--gold); }
+  .nav-item.running .dot { background: var(--blue); animation: pulse 1s infinite; }
+
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+  .sidebar-bottom {
+    margin-top: auto;
+    padding: 16px 20px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .status-chip {
+    font-size: 11px; color: var(--text3);
+    font-family: monospace;
+    line-height: 1.8;
+  }
+
+  /* ── MAIN ── */
+  .main { padding: 40px 48px; max-width: 1100px; }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .page-header { margin-bottom: 32px; }
+  .page-kicker { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text3); margin-bottom: 8px; font-family: monospace; }
+  .page-title { font-size: 32px; color: var(--gold); letter-spacing: -.5px; margin-bottom: 8px; }
+  .page-desc { color: var(--text2); font-size: 15px; max-width: 600px; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  .card-title { font-size: 14px; font-weight: bold; color: var(--text); margin-bottom: 4px; }
+  .card-note { font-size: 12px; color: var(--text3); margin-bottom: 14px; line-height: 1.5; font-family: monospace; }
+
+  /* ── BUTTONS ── */
+  .btn {
+    border: none; border-radius: 8px; cursor: pointer;
+    font-family: inherit; font-size: 13px;
+    padding: 9px 16px;
+    transition: filter .15s, transform .12s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+  .btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+
+  .btn-gold { background: var(--gold2); color: #000; font-weight: 700; }
+  .btn-blue { background: #1d4ed8; color: white; }
+  .btn-green { background: #166534; color: white; }
+  .btn-red { background: #7f1d1d; color: white; }
+  .btn-ghost { background: var(--surface2); border: 1px solid var(--border2); color: var(--text2); }
+  .btn-big { font-size: 15px; padding: 12px 24px; border-radius: 10px; }
+  .btn-sm { font-size: 12px; padding: 5px 10px; border-radius: 6px; }
+
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+
+  /* ── INPUTS ── */
+  input[type="password"], input[type="text"], textarea, select {
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: monospace;
+    font-size: 13px;
+    padding: 9px 12px;
+  }
+
+  input[type="password"] { min-width: 360px; }
+  input[type="text"] { min-width: 240px; }
+
+  .input-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+  .input-label { font-size: 12px; color: var(--text3); font-family: monospace; margin-bottom: 4px; }
+
+  /* ── PROGRESS ── */
+  .prog-wrap { margin: 16px 0; }
+  .prog-label { font-size: 12px; color: var(--text2); font-family: monospace; margin-bottom: 6px; }
+  .prog-track { background: var(--surface2); border-radius: 999px; height: 6px; overflow: hidden; }
+  .prog-fill { height: 100%; border-radius: 999px; transition: width .4s ease; width: 0; }
+  .fill-gold { background: linear-gradient(90deg, var(--gold2), var(--gold)); }
+  .fill-blue { background: linear-gradient(90deg, #1d4ed8, var(--blue)); }
+  .fill-purple { background: linear-gradient(90deg, #6d28d9, var(--purple)); }
+  .fill-green { background: linear-gradient(90deg, #166534, var(--green)); }
+
+  /* ── LOG ── */
+  .log {
+    background: #050505;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    max-height: 200px;
+    overflow-y: auto;
+    font-size: 11px;
+    font-family: monospace;
+    line-height: 1.8;
+    margin-top: 10px;
+  }
+  .log .ok { color: var(--green); }
+  .log .err { color: var(--red); }
+  .log .info { color: var(--blue); }
+  .log .warn { color: var(--amber); }
+  .log .dim { color: var(--text3); }
+
+  /* ── STATS ── */
+  .stats-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+  .stat {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 16px;
+    text-align: center; min-width: 80px;
+  }
+  .stat strong { display: block; font-size: 24px; color: var(--gold); line-height: 1.1; font-family: monospace; }
+  .stat span { font-size: 11px; color: var(--text3); font-family: monospace; }
+
+  /* ── REVIEW UI ── */
+  .review-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 16px; margin-top: 20px; }
+
+  .path-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color .15s;
+  }
+  .path-card:hover { border-color: var(--border2); }
+  .path-card.deleted { opacity: .35; border-color: var(--border); }
+  .path-card.series-card { border-color: rgba(167,139,250,.25); }
+  .path-card.path-card-inner { border-color: rgba(96,165,250,.2); }
+
+  .path-card-header {
+    padding: 14px 16px 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+
+  .path-type-badge {
+    font-size: 10px; padding: 3px 8px; border-radius: 999px;
+    font-family: monospace; letter-spacing: .5px; flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .badge-series { background: var(--purple-dim); color: var(--purple); border: 1px solid rgba(167,139,250,.3); }
+  .badge-survey { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(96,165,250,.3); }
+  .badge-deep { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(226,185,90,.3); }
+  .badge-bio { background: var(--green-dim); color: var(--green); border: 1px solid rgba(74,222,128,.3); }
+  .badge-chrono { background: rgba(251,191,36,.1); color: var(--amber); border: 1px solid rgba(251,191,36,.3); }
+  .badge-thematic { background: rgba(244,114,182,.1); color: #f472b6; border: 1px solid rgba(244,114,182,.3); }
+
+  .path-title-wrap { flex: 1; }
+  .path-title-input {
+    background: none; border: none; color: var(--text);
+    font-size: 15px; font-weight: bold; font-family: inherit;
+    width: 100%; padding: 0; letter-spacing: -.2px;
+  }
+  .path-title-input:focus { outline: 1px solid var(--gold2); border-radius: 4px; }
+
+  .path-desc-input {
+    background: none; border: none; color: var(--text2);
+    font-size: 12px; font-family: inherit; width: 100%;
+    padding: 0; resize: none; height: 36px; margin-top: 4px;
+    line-height: 1.5;
+  }
+  .path-desc-input:focus { outline: 1px solid var(--border2); border-radius: 4px; }
+
+  .path-card-body { padding: 10px 16px 14px; }
+
+  .book-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 6px 0; border-bottom: 1px solid var(--border);
+  }
+  .book-row:last-child { border-bottom: none; }
+
+  .book-num { font-size: 11px; color: var(--text3); font-family: monospace; width: 18px; flex-shrink: 0; }
+
+  .book-cover-thumb {
+    width: 28px; height: 42px; object-fit: cover;
+    border-radius: 3px; background: var(--surface2); flex-shrink: 0;
+  }
+
+  .book-row-info { flex: 1; min-width: 0; }
+  .book-row-title { font-size: 13px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .book-row-note {
+    font-size: 11px; color: var(--text3); font-family: inherit;
+    background: none; border: none; width: 100%;
+    padding: 0; margin-top: 2px; resize: none; height: 30px;
+    line-height: 1.4; font-style: italic;
+  }
+  .book-row-note:focus { outline: 1px solid var(--border2); border-radius: 3px; }
+
+  .book-row-actions { display: flex; gap: 4px; flex-shrink: 0; }
+  .icon-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--text3); font-size: 14px; padding: 2px 5px;
+    border-radius: 4px; transition: color .1s, background .1s;
+  }
+  .icon-btn:hover { color: var(--text); background: var(--surface2); }
+  .icon-btn.del:hover { color: var(--red); }
+
+  .path-card-footer {
+    padding: 8px 16px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px;
+  }
+
+  .path-count { font-size: 11px; color: var(--text3); font-family: monospace; }
+
+  /* ── FILTERS ── */
+  .review-toolbar {
+    display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+    margin-bottom: 16px; padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .filter-chip {
+    padding: 6px 12px; border-radius: 999px; font-size: 12px;
+    border: 1px solid var(--border2); background: none; color: var(--text2);
+    cursor: pointer; font-family: monospace; transition: all .15s;
+  }
+  .filter-chip:hover { border-color: var(--text2); color: var(--text); }
+  .filter-chip.active { background: var(--gold-dim); border-color: var(--gold2); color: var(--gold); }
+
+  /* ── EXPORT ── */
+  .export-preview {
+    background: #050505; border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px;
+    font-family: monospace; font-size: 11px; color: var(--green);
+    max-height: 300px; overflow-y: auto; white-space: pre;
+    margin: 14px 0;
+  }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 999px; }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ════════════════════════════════════════════════════
+       SIDEBAR
+  ════════════════════════════════════════════════════ -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <h1>JJU Path Gen</h1>
+      <p>path-gen.html · local tool</p>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Pipeline</div>
+      <button class="nav-item active" id="nav-setup" onclick="showPage('setup')">
+        <span class="dot"></span> Setup
+      </button>
+      <button class="nav-item" id="nav-read" onclick="showPage('read')">
+        <span class="dot"></span> Phase 1 — Read Books
+      </button>
+      <button class="nav-item" id="nav-map" onclick="showPage('map')">
+        <span class="dot"></span> Phase 2 — Map Structure
+      </button>
+      <button class="nav-item" id="nav-generate" onclick="showPage('generate')">
+        <span class="dot"></span> Phase 3 — Generate
+      </button>
+      <button class="nav-item" id="nav-review" onclick="showPage('review')">
+        <span class="dot"></span> Review & Edit
+      </button>
+      <button class="nav-item" id="nav-export" onclick="showPage('export')">
+        <span class="dot"></span> Export
+      </button>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="status-chip" id="sidebarStatus">
+        No books loaded yet.
+      </div>
+    </div>
+  </aside>
+
+  <!-- ════════════════════════════════════════════════════
+       MAIN CONTENT
+  ════════════════════════════════════════════════════ -->
+  <main class="main">
+
+    <!-- ── SETUP ── -->
+    <div class="page active" id="page-setup">
+      <div class="page-header">
+        <div class="page-kicker">Step 0</div>
+        <h2 class="page-title">Setup</h2>
+        <p class="page-desc">Point the tool at your folders and drop in your API key. Everything stays local — nothing gets uploaded anywhere.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Folders</div>
+        <div class="card-note">You need a folder with your epub files and optionally your covers. Drop books.json anywhere — you'll import it below.</div>
+
+        <div class="input-row">
+          <button class="btn btn-ghost" id="chooseBooksFolderBtn">Choose Books Folder (.epub)</button>
+          <span id="booksFolderLabel" style="font-size:12px;color:var(--text3);font-family:monospace;">Not selected</span>
+        </div>
+
+        <div class="input-row">
+          <button class="btn btn-ghost" id="chooseCoversFolderBtn">Choose Covers Folder (optional)</button>
+          <span id="coversFolderLabel" style="font-size:12px;color:var(--text3);font-family:monospace;">Not selected</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">books.json</div>
+        <div class="card-note">Import your current books.json — this is how the tool knows your titles, series, descriptions, and existing tags.</div>
+        <div class="input-row">
+          <button class="btn btn-ghost" id="importJsonBtn">Import books.json</button>
+          <input type="file" id="jsonFileInput" accept=".json" style="display:none" />
+          <span id="jsonLabel" style="font-size:12px;color:var(--text3);font-family:monospace;">Not imported</span>
+        </div>
+        <div id="jsonStats" style="display:none;" class="stats-row"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Anthropic API Key</div>
+        <div class="card-note">Saved to localStorage on this machine only. Costs roughly $2-4 to run the full pipeline on 300+ books.</div>
+        <div class="input-row">
+          <input type="password" id="apiKeyInput" placeholder="sk-ant-..." />
+          <button class="btn btn-ghost" id="saveKeyBtn">Save</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">API Endpoint</div>
+        <div class="card-note">Leave blank to try Anthropic directly. If cover fallback says Failed to fetch every time, run the tiny local proxy and paste http://localhost:8787/anthropic here.</div>
+        <div class="input-row">
+          <input type="text" id="apiEndpointInput" placeholder="optional: http://localhost:8787/anthropic" style="min-width:420px;" />
+          <button class="btn btn-ghost" id="saveEndpointBtn">Save Endpoint</button>
+          <button class="btn btn-ghost" id="clearEndpointBtn">Use Direct</button>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-gold btn-big" onclick="showPage('read')">Continue to Phase 1 →</button>
+      </div>
+    </div>
+
+    <!-- ── PHASE 1: READ ── -->
+    <div class="page" id="page-read">
+      <div class="page-header">
+        <div class="page-kicker">Phase 1</div>
+        <h2 class="page-title">Read All Books</h2>
+        <p class="page-desc">Opens every epub and extracts the table of contents plus ~1000 words of body text. For books without epubs, falls back to reading the cover image with vision — it can deduce title, series, topic, and theme from the cover design. Profiles are saved to your browser so you never re-read unless you add new books.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Reading Controls</div>
+        <div class="card-note">Already ran this before? Your profiles are saved. Hit "Load Saved Profiles" to skip straight to Phase 2. Note: cover fallback uses API calls — make sure your key is saved and covers folder is selected.</div>
+
+        <div class="btn-row">
+          <button class="btn btn-blue btn-big" id="runReadBtn">▶ Read All Books</button>
+          <button class="btn btn-ghost" id="stopReadBtn" style="display:none">■ Stop</button>
+          <button class="btn btn-ghost" id="loadSavedProfilesBtn">Load Saved Profiles</button>
+        </div>
+
+        <div class="stats-row" id="readStats" style="display:none">
+          <div class="stat"><strong id="rTotal">0</strong><span>total</span></div>
+          <div class="stat"><strong id="rRead">0</strong><span>read</span></div>
+          <div class="stat"><strong id="rNoFile">0</strong><span>missing</span></div>
+          <div class="stat"><strong id="rErrors">0</strong><span>errors</span></div>
+        </div>
+
+        <div id="readProgressWrap" style="display:none">
+          <div class="prog-wrap">
+            <div class="prog-label" id="readProgLabel">Starting...</div>
+            <div class="prog-track"><div class="prog-fill fill-blue" id="readProgBar"></div></div>
+          </div>
+          <div class="log" id="readLog"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PHASE 2: MAP STRUCTURE ── -->
+    <div class="page" id="page-map">
+      <div class="page-header">
+        <div class="page-kicker">Phase 2</div>
+        <h2 class="page-title">Map the Structure</h2>
+        <p class="page-desc">Claude reads all the profiles together and maps the intellectual territory — threads, arcs, clusters, natural series, recurring themes. This is the "big picture" pass before anything gets generated.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">What this does</div>
+        <div class="card-note">Sends all book profiles in batches, asks Claude to identify the underlying structure — what connects, what arcs exist, what series patterns it sees, what thematic paths are hiding in the data. The map it builds drives everything in Phase 3.</div>
+
+        <div class="btn-row">
+          <button class="btn btn-big" id="runMapBtn" style="background:#3b1d8a;color:#c4b5fd;border:1px solid #6d28d9;">▶ Map the Library</button>
+          <button class="btn btn-ghost" id="stopMapBtn" style="display:none">■ Stop</button>
+          <button class="btn btn-ghost" id="loadSavedMapBtn">Load Saved Map</button>
+        </div>
+
+        <div id="mapProgressWrap" style="display:none">
+          <div class="prog-wrap">
+            <div class="prog-label" id="mapProgLabel">Starting...</div>
+            <div class="prog-track"><div class="prog-fill fill-purple" id="mapProgBar"></div></div>
+          </div>
+          <div class="log" id="mapLog"></div>
+        </div>
+
+        <div id="mapSummary" style="display:none;margin-top:16px;">
+          <div class="card-title" style="margin-bottom:8px;">Structure found</div>
+          <div id="mapSummaryContent"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PHASE 3: GENERATE ── -->
+    <div class="page" id="page-generate">
+      <div class="page-header">
+        <div class="page-kicker">Phase 3</div>
+        <h2 class="page-title">Generate Paths & Series</h2>
+        <p class="page-desc">Using the structure map, Claude now generates the actual paths and series — with titles, descriptions, ordered book lists, and per-book notes explaining the thread.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Generation Settings</div>
+        <div class="card-note">The more path types you enable, the richer the output. You can always delete ones you don't want in the review step.</div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);cursor:pointer;">
+            <input type="checkbox" id="genSeries" checked style="accent-color:var(--purple);width:15px;height:15px;" />
+            Series (ordered book groups)
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);cursor:pointer;">
+            <input type="checkbox" id="genSurvey" checked style="accent-color:var(--blue);width:15px;height:15px;" />
+            Survey paths (broad topic overviews)
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);cursor:pointer;">
+            <input type="checkbox" id="genDeep" checked style="accent-color:var(--gold);width:15px;height:15px;" />
+            Deep-dive paths (one subject, thorough)
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);cursor:pointer;">
+            <input type="checkbox" id="genBio" checked style="accent-color:var(--green);width:15px;height:15px;" />
+            Biographical paths (person-centered)
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);cursor:pointer;">
+            <input type="checkbox" id="genChrono" checked style="accent-color:var(--amber);width:15px;height:15px;" />
+            Chronological paths (historical arc)
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);cursor:pointer;">
+            <input type="checkbox" id="genThematic" checked style="accent-color:#f472b6;width:15px;height:15px;" />
+            Thematic paths (cross-topic threads)
+          </label>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-green btn-big" id="runGenBtn">▶ Generate Everything</button>
+          <button class="btn btn-ghost" id="stopGenBtn" style="display:none">■ Stop</button>
+        </div>
+
+        <div class="stats-row" id="genStats" style="display:none">
+          <div class="stat"><strong id="gSeries">0</strong><span>series</span></div>
+          <div class="stat"><strong id="gPaths">0</strong><span>paths</span></div>
+          <div class="stat"><strong id="gBooks">0</strong><span>books placed</span></div>
+        </div>
+
+        <div id="genProgressWrap" style="display:none">
+          <div class="prog-wrap">
+            <div class="prog-label" id="genProgLabel">Starting...</div>
+            <div class="prog-track"><div class="prog-fill fill-green" id="genProgBar"></div></div>
+          </div>
+          <div class="log" id="genLog"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── REVIEW ── -->
+    <div class="page" id="page-review">
+      <div class="page-header">
+        <div class="page-kicker">Review & Edit</div>
+        <h2 class="page-title">Your Paths & Series</h2>
+        <p class="page-desc">Edit titles and descriptions, reorder books, remove ones that don't fit, delete whole paths, or add paths Claude missed. Everything you change is saved automatically.</p>
+      </div>
+
+      <div class="review-toolbar" id="reviewToolbar">
+        <button class="filter-chip active" onclick="filterReview('all',this)">All</button>
+        <button class="filter-chip" onclick="filterReview('series',this)">Series</button>
+        <button class="filter-chip" onclick="filterReview('survey',this)">Survey</button>
+        <button class="filter-chip" onclick="filterReview('deep-dive',this)">Deep Dive</button>
+        <button class="filter-chip" onclick="filterReview('biographical',this)">Biographical</button>
+        <button class="filter-chip" onclick="filterReview('chronological',this)">Chronological</button>
+        <button class="filter-chip" onclick="filterReview('thematic',this)">Thematic</button>
+        <button class="filter-chip" onclick="filterReview('deleted',this)" style="margin-left:auto;">Show Deleted</button>
+        <div style="font-size:12px;color:var(--text3);font-family:monospace;" id="reviewCount"></div>
+      </div>
+
+      <div class="btn-row" style="margin-bottom:16px;">
+        <button class="btn btn-ghost" id="addPathBtn">+ Add Path</button>
+        <button class="btn btn-ghost" id="rerunGenBtn">↺ Re-run Generation (merge)</button>
+      </div>
+
+      <div class="review-grid" id="reviewGrid"></div>
+    </div>
+
+    <!-- ── EXPORT ── -->
+    <div class="page" id="page-export">
+      <div class="page-header">
+        <div class="page-kicker">Export</div>
+        <h2 class="page-title">Export paths.json</h2>
+        <p class="page-desc">Downloads a clean paths.json with all your approved series and paths. Hand this to Codex or any AI coding tool to build the /paths page and reader integration.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Export Summary</div>
+        <div id="exportSummary" class="card-note">Run the pipeline first to see export stats.</div>
+        <div class="export-preview" id="exportPreview">// Run the pipeline to preview output</div>
+        <div class="btn-row">
+          <button class="btn btn-gold btn-big" id="downloadBtn">↓ Download paths.json</button>
+          <button class="btn btn-ghost" id="refreshExportBtn">Refresh Preview</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="card-title">Schema Reference</div>
+        <div class="card-note" style="margin-bottom:10px;">Hand this to Codex along with paths.json and books.json to build the full paths page + reader integration.</div>
+        <div class="export-preview" style="color:var(--blue);">{
+  "generated": "ISO timestamp",
+  "series": [
+    {
+      "id": "tech-giants",
+      "title": "Tech Giants",
+      "type": "series",
+      "description": "...",
+      "books": [
+        {
+          "id": "apple",
+          "title": "Apple",
+          "order": 1,
+          "note": "Why start here — what it sets up"
+        }
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "id": "fall-of-rome",
+      "title": "How Empires Fall",
+      "type": "deep-dive",
+      "description": "...",
+      "books": [ ... ]
+    }
+  ]
+}</div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════
+let books = [];
+let bookProfiles = {};
+let libraryMap = null;
+let generatedData = { series: [], paths: [] };
+let booksFolderHandle = null;
+let coversFolderHandle = null;
+let epubMap = {};
+let stopFlag = false;
+let currentReviewFilter = 'all';
+
+const DB = 'jjuPathGen';
+const STORE = 'handles';
+
+// ═══════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════
+window.addEventListener('DOMContentLoaded', () => {
+  loadApiKey();
+  loadGithubSettings();
+  tryRestoreState();
+  tryAutoLoadFolders();
+});
+
+// ═══════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.getElementById('nav-' + id).classList.add('active');
+  if (id === 'review') renderReview();
+  if (id === 'export') refreshExport();
+}
+
+function setNavState(id, state) {
+  const el = document.getElementById('nav-' + id);
+  if (el) { el.classList.remove('done','running','active'); if (state) el.classList.add(state); }
+}
+
+// ═══════════════════════════════════════════════════════
+// INDEXEDDB
+// ═══════════════════════════════════════════════════════
+function openDB() {
+  return new Promise((res,rej) => {
+    const r = indexedDB.open(DB, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore(STORE);
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+}
+async function dbSet(key, val) {
+  const db = await openDB();
+  return new Promise((res,rej) => {
+    const tx = db.transaction(STORE,'readwrite');
+    tx.objectStore(STORE).put(val, key);
+    tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+  });
+}
+async function dbGet(key) {
+  const db = await openDB();
+  return new Promise((res,rej) => {
+    const tx = db.transaction(STORE,'readonly');
+    const r = tx.objectStore(STORE).get(key);
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════════
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function esc(s) { return String(s||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'"); }
+function escA(s) { return String(s||'').replace(/"/g,'&quot;'); }
+function slug(s) { return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
+function normalId(s) { return String(s||'').toLowerCase().trim(); }
+
+function log(logId, msg, type='info') {
+  const el = document.getElementById(logId);
+  if (!el) return;
+  const d = document.createElement('div');
+  d.className = type; d.textContent = msg;
+  el.appendChild(d); el.scrollTop = el.scrollHeight;
+}
+
+function setProgress(barId, labelId, cur, total, label) {
+  const pct = total > 0 ? Math.round((cur/total)*100) : 0;
+  const bar = document.getElementById(barId);
+  const lbl = document.getElementById(labelId);
+  if (bar) bar.style.width = pct + '%';
+  if (lbl) lbl.textContent = `${cur}/${total} — ${label}`;
+}
+
+function setStat(id, val) { const el = document.getElementById(id); if (el) el.textContent = val; }
+
+function updateSidebar() {
+  const profCount = Object.keys(bookProfiles).length;
+  const serCount = generatedData.series.filter(s=>!s.deleted).length;
+  const pathCount = generatedData.paths.filter(p=>!p.deleted).length;
+  document.getElementById('sidebarStatus').innerHTML =
+    `📚 ${books.length} books<br>` +
+    `🔍 ${profCount} profiles<br>` +
+    `📖 ${serCount} series · ${pathCount} paths`;
+}
+
+function getApiKey() { return document.getElementById('apiKeyInput').value.trim(); }
+function getApiEndpoint() { return (document.getElementById('apiEndpointInput')?.value || '').trim().replace(/\/+$/,''); }
+function loadApiKey() {
+  const k = localStorage.getItem('jjuPGKey');
+  if (k) document.getElementById('apiKeyInput').value = k;
+  const endpoint = localStorage.getItem('jjuPGEndpoint');
+  if (endpoint && document.getElementById('apiEndpointInput')) document.getElementById('apiEndpointInput').value = endpoint;
+}
+
+function normalizeKey(s) {
+  return String(s||'')
+    .toLowerCase()
+    .replace(/\.[a-z0-9]+$/i,'')
+    .replace(/&amp;/g,'and')
+    .replace(/[^a-z0-9]+/g,'')
+    .trim();
+}
+
+function metadataProfile(book, reason='metadata fallback') {
+  const title = book.title || book.id || 'Untitled';
+  const bits = [title];
+  if (book.series) bits.push(`Series: ${book.series}`);
+  if (book.description) bits.push(book.description);
+  if (Array.isArray(book.tags) && book.tags.length) bits.push(`Tags: ${book.tags.join(', ')}`);
+  return {
+    tocTitles: [title, ...(Array.isArray(book.tags) ? book.tags.slice(0, 8) : [])].filter(Boolean),
+    bodyText: bits.join('. '),
+    seriesHint: book.series || '',
+    coverDescription: reason,
+    fromCover: false,
+    fromMetadata: true
+  };
+}
+
+function saveState() {
+  localStorage.setItem('jjuPGBooks', JSON.stringify(books));
+  localStorage.setItem('jjuPGProfiles', JSON.stringify(bookProfiles));
+  if (libraryMap) localStorage.setItem('jjuPGMap', JSON.stringify(libraryMap));
+  localStorage.setItem('jjuPGData', JSON.stringify(generatedData));
+  updateSidebar();
+}
+
+function tryRestoreState() {
+  try {
+    const b = localStorage.getItem('jjuPGBooks');
+    if (b) { books = JSON.parse(b); updateJsonStats(); }
+    const p = localStorage.getItem('jjuPGProfiles');
+    if (p) { bookProfiles = JSON.parse(p); }
+    const m = localStorage.getItem('jjuPGMap');
+    if (m) { libraryMap = JSON.parse(m); renderMapSummary(); }
+    const d = localStorage.getItem('jjuPGData');
+    if (d) { generatedData = JSON.parse(d); }
+    updateSidebar();
+  } catch {}
+}
+
+// ═══════════════════════════════════════════════════════
+// EPUB PARSING
+// ═══════════════════════════════════════════════════════
+function ru32(d,o){return(d[o]|(d[o+1]<<8)|(d[o+2]<<16)|(d[o+3]<<24))>>>0;}
+function ru16(d,o){return d[o]|(d[o+1]<<8);}
+
+async function parseZip(arrayBuffer) {
+  const data = new Uint8Array(arrayBuffer);
+  let eocd = -1;
+  for (let i=data.length-22;i>=0;i--) {
+    if(data[i]===0x50&&data[i+1]===0x4b&&data[i+2]===0x05&&data[i+3]===0x06){eocd=i;break;}
+  }
+  if(eocd<0) return [];
+  const num = ru16(data,eocd+8);
+  const cdOff = ru32(data,eocd+16);
+  const entries = []; let pos = cdOff;
+  for(let i=0;i<num;i++){
+    if(pos+46>data.length||ru32(data,pos)!==0x02014b50) break;
+    const method=ru16(data,pos+10), cSize=ru32(data,pos+20);
+    const nLen=ru16(data,pos+28), eLen=ru16(data,pos+30), cLen=ru16(data,pos+32);
+    const lOff=ru32(data,pos+42);
+    const name=new TextDecoder('utf-8',{fatal:false}).decode(data.slice(pos+46,pos+46+nLen));
+    const lower=name.toLowerCase();
+    if(lower.endsWith('.html')||lower.endsWith('.xhtml')||lower.endsWith('.htm')||lower.endsWith('.ncx')){
+      const lnl=ru16(data,lOff+26),lel=ru16(data,lOff+28);
+      const dStart=lOff+30+lnl+lel;
+      const comp=data.slice(dStart,dStart+cSize);
+      try{
+        let raw;
+        if(method===0){raw=comp;}
+        else if(method===8){
+          const ds=new DecompressionStream('deflate-raw');
+          const w=ds.writable.getWriter(); w.write(comp); w.close();
+          const r=ds.readable.getReader(); const chunks=[];
+          while(true){const{done,value}=await r.read();if(done)break;chunks.push(value);}
+          const tot=chunks.reduce((s,c)=>s+c.length,0);
+          raw=new Uint8Array(tot); let off=0;
+          for(const c of chunks){raw.set(c,off);off+=c.length;}
+        }
+        if(raw) entries.push({name,data:raw});
+      }catch{}
+    }
+    pos+=46+nLen+eLen+cLen;
+  }
+  return entries;
+}
+
+function stripHtml(html) {
+  return html
+    .replace(/<style[^>]*>[\s\S]*?<\/style>/gi,'')
+    .replace(/<script[^>]*>[\s\S]*?<\/script>/gi,'')
+    .replace(/<[^>]+>/g,' ')
+    .replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>')
+    .replace(/&quot;/g,'"').replace(/&#\d+;/g,' ')
+    .replace(/\s+/g,' ').trim();
+}
+
+function extractToc(entries) {
+  const toc = entries.find(e=>e.name.toLowerCase().includes('toc.ncx')) ||
+               entries.find(e=>e.name.toLowerCase().includes('nav')&&(e.name.endsWith('.xhtml')||e.name.endsWith('.html')));
+  if(!toc) return [];
+  const text = new TextDecoder('utf-8',{fatal:false}).decode(toc.data);
+  const titles = [];
+  for(const m of text.matchAll(/<text>([^<]{2,100})<\/text>/gi)){
+    const t=m[1].trim(); if(t&&!t.match(/^\d+$/)&&titles.length<60) titles.push(t);
+  }
+  if(titles.length>2) return titles;
+  for(const m of text.matchAll(/<a[^>]*>([^<]{2,100})<\/a>/gi)){
+    const t=stripHtml(m[1]).trim(); if(t&&!t.match(/^\d+$/)&&titles.length<60) titles.push(t);
+  }
+  return titles;
+}
+
+async function extractProfile(file) {
+  const buf = await file.arrayBuffer();
+  const entries = await parseZip(buf);
+  const tocTitles = extractToc(entries);
+  const contentEntries = entries
+    .filter(e=>{const l=e.name.toLowerCase();return(l.endsWith('.html')||l.endsWith('.xhtml'))&&!l.includes('nav')&&!l.includes('toc')&&!l.includes('cover');})
+    .sort((a,b)=>a.name.localeCompare(b.name));
+  let body = '';
+  for(const entry of contentEntries){
+    if(body.length>=2000) break;
+    body += stripHtml(new TextDecoder('utf-8',{fatal:false}).decode(entry.data)) + ' ';
+  }
+  return { tocTitles, bodyText: body.slice(0,2000).trim() };
+}
+
+// ═══════════════════════════════════════════════════════
+// EPUB MAP
+// ═══════════════════════════════════════════════════════
+let coverMap = {};
+
+async function buildEpubMap() {
+  epubMap = {};
+  if(!booksFolderHandle) return;
+  for await(const entry of booksFolderHandle.values()){
+    if(entry.kind!=='file') continue;
+    const lower=entry.name.toLowerCase();
+    if(!lower.endsWith('.epub')) continue;
+    const base=lower.replace(/\.epub$/,'');
+    epubMap[base]=entry;
+    epubMap[base.replace(/-/g,'')]=entry;
+    epubMap[base.replace(/ /g,'-')]=entry;
+    epubMap[normalizeKey(base)]=entry;
+  }
+}
+
+async function buildCoverMap() {
+  coverMap = {};
+  if(!coversFolderHandle) return;
+  for await(const entry of coversFolderHandle.values()){
+    if(entry.kind!=='file') continue;
+    const lower=entry.name.toLowerCase();
+    if(!lower.endsWith('.jpg')&&!lower.endsWith('.jpeg')&&!lower.endsWith('.png')&&!lower.endsWith('.webp')) continue;
+    const base=lower.replace(/\.[^/.]+$/,'');
+    coverMap[base]=entry;
+    coverMap[base.replace(/-/g,'')]=entry;
+    coverMap[base.replace(/-/g,' ')]=entry;
+    coverMap[normalizeKey(base)]=entry;
+  }
+}
+
+function findEpub(id) {
+  const k = String(id||'').toLowerCase();
+  const nk = normalizeKey(k);
+  if(epubMap[k]) return epubMap[k];
+  if(epubMap[nk]) return epubMap[nk];
+  if(epubMap[k.replace(/-/g,'')]) return epubMap[k.replace(/-/g,'')];
+  if(epubMap[k.replace(/-/g,' ')]) return epubMap[k.replace(/-/g,' ')];
+  const keys=Object.keys(epubMap);
+  for(const key of keys){ if(key && nk && (normalizeKey(key).includes(nk)||nk.includes(normalizeKey(key)))) return epubMap[key]; }
+  return null;
+}
+
+function findCover(idOrBook) {
+  const candidates = [];
+  if(typeof idOrBook === 'object' && idOrBook){
+    candidates.push(idOrBook.coverFile, idOrBook.cover, idOrBook.id, idOrBook.title);
+  } else {
+    candidates.push(idOrBook);
+  }
+
+  for(const raw of candidates.filter(Boolean)){
+    const k = String(raw).toLowerCase().replace(/\.[^/.]+$/,'');
+    const nk = normalizeKey(k);
+    if(coverMap[k]) return coverMap[k];
+    if(coverMap[nk]) return coverMap[nk];
+    if(coverMap[k.replace(/-/g,'')]) return coverMap[k.replace(/-/g,'')];
+    if(coverMap[k.replace(/-/g,' ')]) return coverMap[k.replace(/-/g,' ')];
+  }
+
+  const target = normalizeKey(candidates.find(Boolean));
+  const keys=Object.keys(coverMap);
+  for(const key of keys){
+    const kk = normalizeKey(key);
+    if(kk && target && (kk.includes(target)||target.includes(kk))) return coverMap[key];
+  }
+  return null;
+}
+
+// ═══════════════════════════════════════════════════════
+// CLAUDE API
+// ═══════════════════════════════════════════════════════
+async function callAnthropic(payload, retries=2) {
+  const key = getApiKey();
+  if(!key) throw new Error('No API key');
+
+  const endpoint = getApiEndpoint();
+  const url = endpoint || 'https://api.anthropic.com/v1/messages';
+  const headers = endpoint
+    ? {'Content-Type':'application/json'}
+    : {'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01'};
+
+  const body = endpoint ? JSON.stringify({ apiKey:key, payload }) : JSON.stringify(payload);
+
+  let lastErr;
+  for(let attempt=0; attempt<=retries; attempt++){
+    try{
+      const r = await fetch(url,{ method:'POST', headers, body });
+      if(!r.ok){
+        const e=await r.text().catch(()=>String(r.statusText||''));
+        throw new Error(`API ${r.status}: ${e.slice(0,250)}`);
+      }
+      return await r.json();
+    }catch(err){
+      lastErr = err;
+      if(attempt < retries) await sleep(900 * (attempt + 1));
+    }
+  }
+  throw lastErr || new Error('API request failed');
+}
+
+async function callClaude(prompt, maxTokens=1000) {
+  const d = await callAnthropic({
+    model:'claude-sonnet-4-5',
+    max_tokens:maxTokens,
+    messages:[{role:'user',content:prompt}]
+  });
+  return (d.content?.[0]?.text||'').trim();
+}
+
+function parseJson(text) {
+  if (!text) return null;
+
+  let cleaned = String(text)
+    .replace(/^\s*```json\s*/i, '')
+    .replace(/^\s*```\s*/i, '')
+    .replace(/```\s*$/g, '')
+    .trim();
+
+  const attempts = [];
+  attempts.push(cleaned);
+
+  // Claude sometimes wraps JSON in prose. Pull the largest object.
+  const firstObj = cleaned.indexOf('{');
+  const lastObj = cleaned.lastIndexOf('}');
+  if (firstObj !== -1 && lastObj !== -1 && lastObj > firstObj) {
+    attempts.push(cleaned.slice(firstObj, lastObj + 1));
+  }
+
+  // Or occasionally returns a bare array.
+  const firstArr = cleaned.indexOf('[');
+  const lastArr = cleaned.lastIndexOf(']');
+  if (firstArr !== -1 && lastArr !== -1 && lastArr > firstArr) {
+    attempts.push(cleaned.slice(firstArr, lastArr + 1));
+  }
+
+  // Common JSON-ish cleanup. Do not get crazy, just handle the usual junk.
+  const loose = attempts.flatMap(x => [
+    x,
+    x.replace(/[“”]/g, '"').replace(/[‘’]/g, "'"),
+    x.replace(/,\s*([}\]])/g, '$1')
+  ]);
+
+  for (const candidate of loose) {
+    try { return JSON.parse(candidate); } catch {}
+  }
+
+  console.warn('JJU parseJson failed. Raw response:', cleaned);
+  return null;
+}
+
+function extractJsonText(text) {
+  if (!text) return '';
+  const cleaned = String(text).replace(/```json/gi, '').replace(/```/g, '').trim();
+  const firstObj = cleaned.indexOf('{');
+  const lastObj = cleaned.lastIndexOf('}');
+  if (firstObj !== -1 && lastObj !== -1 && lastObj > firstObj) return cleaned.slice(firstObj, lastObj + 1);
+  const firstArr = cleaned.indexOf('[');
+  const lastArr = cleaned.lastIndexOf(']');
+  if (firstArr !== -1 && lastArr !== -1 && lastArr > firstArr) return cleaned.slice(firstArr, lastArr + 1);
+  return cleaned;
+}
+
+async function fileToBase64(file, maxWidth=768, quality=.72) {
+  const dataUrl = await new Promise((res,rej)=>{
+    const reader = new FileReader();
+    reader.onload = () => res(reader.result);
+    reader.onerror = () => rej(new Error('Failed to read image file'));
+    reader.readAsDataURL(file);
+  });
+
+  return new Promise((res,rej)=>{
+    const img = new Image();
+    img.onload = () => {
+      try{
+        const scale = Math.min(1, maxWidth / Math.max(1, img.width));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext('2d', { alpha:false });
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        const compressed = canvas.toDataURL('image/jpeg', quality);
+        res(compressed.split(',')[1]);
+      }catch(err){ rej(err); }
+    };
+    img.onerror = () => rej(new Error('Image load failed'));
+    img.src = dataUrl;
+  });
+}
+
+function mimeType(filename) {
+  return 'image/jpeg'; // cover fallback always compresses to jpeg before sending
+}
+
+async function callClaudeVision(imageBase64, imageMime, prompt, maxTokens=600) {
+  console.log('JJU cover fallback image size KB:', Math.round(imageBase64.length / 1024));
+  const d = await callAnthropic({
+    model:'claude-sonnet-4-5',
+    max_tokens:maxTokens,
+    messages:[{
+      role:'user',
+      content:[
+        {type:'image',source:{type:'base64',media_type:imageMime,data:imageBase64}},
+        {type:'text',text:prompt}
+      ]
+    }]
+  });
+  return (d.content?.[0]?.text||'').trim();
+}
+
+async function profileFromCover(coverEntry, book) {
+  const file = await coverEntry.getFile();
+  const b64 = await fileToBase64(file);
+  const mime = mimeType(file.name);
+  const prompt = `This is the cover of a book called "${book.title||book.id}" from a digital library called JJ University. The library covers history, science, religion, philosophy, psychology, politics, culture, and biography.
+
+Look at this cover carefully and extract everything you can:
+- The full title and subtitle if visible
+- Series name or number if visible
+- Visual theme, imagery, style
+- What the book appears to be about based on the design, imagery, and typography
+- Any author name or other text visible
+
+Then build a content profile as if you had read the book. What topic does it cover? What era, person, event, or concept?
+
+Return ONLY valid JSON. No markdown. No explanation. No comments. No trailing text. The first character must be { and the last character must be }.
+{
+  "tocTitles": ["inferred chapter or section titles — make reasonable specific guesses based on the topic"],
+  "bodyText": "2-3 sentences describing what this book is about",
+  "seriesHint": "series name if visible on the cover, or empty string",
+  "coverDescription": "brief description of what you see on the cover"
+}`;
+
+  const resp = await callClaudeVision(b64, mime, prompt, 600);
+  const result = parseJson(resp);
+  if(!result) return { tocTitles:[], bodyText:`Book about ${book.title||book.id}`, fromCover:true };
+  return {
+    tocTitles: result.tocTitles||[],
+    bodyText: result.bodyText||'',
+    seriesHint: result.seriesHint||'',
+    coverDescription: result.coverDescription||'',
+    fromCover: true
+  };
+}
+
+// ═══════════════════════════════════════════════════════
+// PHASE 1: READ
+// ═══════════════════════════════════════════════════════
+async function runRead() {
+  if(!booksFolderHandle){ alert('Choose your books folder first.'); return; }
+  if(!books.length){ alert('Import books.json first.'); return; }
+
+  stopFlag = false;
+  document.getElementById('runReadBtn').disabled = true;
+  document.getElementById('stopReadBtn').style.display = 'inline-flex';
+  document.getElementById('readStats').style.display = 'flex';
+  document.getElementById('readProgressWrap').style.display = 'block';
+  document.getElementById('readLog').innerHTML = '';
+  setNavState('read','running');
+
+  await buildEpubMap();
+  await buildCoverMap();
+  log('readLog', `Epub map: ${Object.keys(epubMap).length} files · Cover map: ${Object.keys(coverMap).length} covers`, 'info');
+
+  const hasCoverFallback = Object.keys(coverMap).length > 0;
+  if(!hasCoverFallback) log('readLog', 'No covers folder loaded — books without epubs will be skipped.', 'warn');
+  else log('readLog', 'Cover fallback active — books without epubs will be read via cover image.', 'info');
+
+  let read=0, coverRead=0, noFile=0, errors=0;
+  const total = books.length;
+
+  for(let i=0;i<books.length;i++){
+    if(stopFlag){ log('readLog','Stopped.','warn'); break; }
+    const book = books[i];
+    setProgress('readProgBar','readProgLabel',i,total,book.title||book.id);
+    setStat('rTotal',total); setStat('rRead',read+coverRead); setStat('rNoFile',noFile); setStat('rErrors',errors);
+
+    const epubEntry = findEpub(book.id);
+
+    if(epubEntry){
+      // Normal path — read epub
+      try{
+        const file = await epubEntry.getFile();
+        const profile = await extractProfile(file);
+        bookProfiles[book.id] = { ...profile, title: book.title||book.id, series: book.series||'', fromCover: false };
+        log('readLog',`✓ ${book.title||book.id} — ${profile.tocTitles.length} toc chapters, ${profile.bodyText.length} chars`,'ok');
+        read++;
+      }catch(err){
+        log('readLog',`✗ ${book.title||book.id}: ${err.message}`,'err');
+        errors++;
+      }
+      await sleep(15);
+    } else {
+      // Fallback — try cover vision
+      const coverEntry = findCover(book);
+      if(!coverEntry){
+        const profile = metadataProfile(book, 'no epub or cover found');
+        bookProfiles[book.id] = { ...profile, title: book.title||book.id, series: book.series||profile.seriesHint||'' };
+        log('readLog',`– No epub or cover: ${book.title||book.id} — saved metadata-only profile`, 'warn');
+        noFile++; continue;
+      }
+      try{
+        log('readLog',`🖼 Cover fallback: ${book.title||book.id}...`,'info');
+        const profile = await profileFromCover(coverEntry, book);
+        bookProfiles[book.id] = { ...profile, title: book.title||book.id, series: book.series||profile.seriesHint||'' };
+        log('readLog',`✓ ${book.title||book.id} (from cover) — "${profile.coverDescription||'cover read'}"`, 'ok');
+        coverRead++;
+      }catch(err){
+        const profile = metadataProfile(book, `cover vision failed: ${err.message}`);
+        bookProfiles[book.id] = { ...profile, title: book.title||book.id, series: book.series||profile.seriesHint||'' };
+        log('readLog',`⚠ Cover read failed: ${book.title||book.id}: ${err.message} — saved metadata-only profile`, 'warn');
+        errors++;
+      }
+      await sleep(1200); // vision calls need more breathing room
+    }
+  }
+
+  setStat('rTotal',total); setStat('rRead',read+coverRead); setStat('rNoFile',noFile); setStat('rErrors',errors);
+  setProgress('readProgBar','readProgLabel',total,total,'Done!');
+  log('readLog',`\n✅ Done: ${read} epub, ${coverRead} cover vision, ${noFile} missing, ${errors} errors`,'ok');
+  setNavState('read','done');
+  saveState();
+
+  document.getElementById('runReadBtn').disabled = false;
+  document.getElementById('stopReadBtn').style.display = 'none';
+}
+
+// ═══════════════════════════════════════════════════════
+// PHASE 2: MAP STRUCTURE
+// ═══════════════════════════════════════════════════════
+async function runMap() {
+  if(!Object.keys(bookProfiles).length){ alert('Run Phase 1 first.'); return; }
+
+  stopFlag = false;
+  document.getElementById('runMapBtn').disabled = true;
+  document.getElementById('stopMapBtn').style.display = 'inline-flex';
+  document.getElementById('mapProgressWrap').style.display = 'block';
+  document.getElementById('mapLog').innerHTML = '';
+  setNavState('map','running');
+
+  const ids = Object.keys(bookProfiles);
+  const BATCH = 60;
+  const batches = [];
+  for(let i=0;i<ids.length;i+=BATCH) batches.push(ids.slice(i,i+BATCH));
+
+  log('mapLog', `Mapping ${ids.length} books in ${batches.length} batches...`, 'info');
+
+  const mapData = { threads: [], series: [], clusters: [], observations: [] };
+
+  for(let b=0;b<batches.length;b++){
+    if(stopFlag){ log('mapLog','Stopped.','warn'); break; }
+    setProgress('mapProgBar','mapProgLabel',b,batches.length+1,`Batch ${b+1}/${batches.length}`);
+
+    const batch = batches[b];
+    const bookList = batch.map(id=>{
+      const p = bookProfiles[id];
+      return `ID: ${id}\nTitle: ${p.title}${p.series?` [Series: ${p.series}]`:''}\nTOC: ${p.tocTitles.slice(0,8).join(' | ')||'(none)'}\nSample: ${p.bodyText.slice(0,200)}`;
+    }).join('\n\n---\n\n');
+
+    const prompt = `You are mapping the intellectual structure of JJ University, a free library of ${ids.length} books covering history, science, religion, philosophy, psychology, politics, culture, and more.
+
+Here is batch ${b+1} of ${batches.length} (${batch.length} books):
+
+${bookList}
+
+Identify patterns in THIS batch:
+1. Natural series (books that clearly belong together in a reading order — e.g. all US presidents, all tech giants, a "how X works" collection)
+2. Thematic clusters (books about the same deep topic that could form a reading path)
+3. Chronological arcs (books that tell a continuous historical story in sequence)
+4. Biographical threads (multiple books following the same person or closely linked figures)
+5. Notable observations (anything surprising or structurally interesting)
+
+Return ONLY valid JSON. No markdown. No explanation. No comments. No trailing text. The first character must be { and the last character must be }.
+{
+  "series": [{"name": "...", "bookIds": ["id1","id2"], "rationale": "..."}],
+  "clusters": [{"theme": "...", "bookIds": ["id1","id2"], "type": "thematic|chronological|biographical|survey", "rationale": "..."}],
+  "observations": ["..."]
+}`;
+
+    try{
+      const resp = await callClaude(prompt, 1200);
+      const result = parseJson(resp);
+      if(result){
+        if(Array.isArray(result.series)) mapData.series.push(...result.series);
+        if(Array.isArray(result.clusters)) mapData.clusters.push(...result.clusters);
+        if(Array.isArray(result.observations)) mapData.observations.push(...result.observations);
+        log('mapLog',`✓ Batch ${b+1}: found ${result.series?.length||0} series, ${result.clusters?.length||0} clusters`,'ok');
+      }
+    }catch(err){
+      log('mapLog',`✗ Batch ${b+1}: ${err.message}`,'err');
+    }
+    await sleep(400);
+  }
+
+  if(stopFlag){ document.getElementById('runMapBtn').disabled=false; document.getElementById('stopMapBtn').style.display='none'; return; }
+
+  // Consolidation pass
+  setProgress('mapProgBar','mapProgLabel',batches.length,batches.length+1,'Consolidating...');
+  log('mapLog','Running consolidation pass...','info');
+
+  const allSeries = JSON.stringify(mapData.series.slice(0,80));
+  const allClusters = JSON.stringify(mapData.clusters.slice(0,80));
+  const allTitles = books.map(b=>`${b.id}: ${b.title||b.id}`).join('\n');
+
+  const consolidatePrompt = `You've analyzed a ${ids.length}-book library in batches and found these patterns. Now consolidate into a final structure map.
+
+All book IDs and titles:
+${allTitles}
+
+Series candidates found:
+${allSeries}
+
+Cluster candidates found:
+${allClusters}
+
+Consolidate into a final map. Merge duplicates, remove noise, validate that book IDs exist in the library. Aim for:
+- 10-25 confirmed series (ordered groups that belong together)
+- 20-40 path clusters covering all major topic areas
+- Multiple path types: survey (broad), deep-dive (thorough), biographical, chronological, thematic
+
+Return ONLY valid JSON. No markdown. No explanation. No comments. No trailing text. The first character must be { and the last character must be }.
+{
+  "confirmed_series": [
+    {"id": "slug", "name": "...", "description": "...", "bookIds": ["id1","id2"]}
+  ],
+  "confirmed_clusters": [
+    {"id": "slug", "name": "...", "description": "...", "type": "survey|deep-dive|biographical|chronological|thematic", "bookIds": ["id1","id2"]}
+  ],
+  "summary": "2-3 sentence description of what you found in this library"
+}`;
+
+  try{
+    const resp = await callClaude(consolidatePrompt, 2600);
+    localStorage.setItem('jjuPGRawConsolidation', resp);
+    let result = parseJson(resp);
+
+    // If Claude still mangles the final JSON, do a cheap repair pass instead of wasting the whole map run.
+    if(!result){
+      log('mapLog','⚠ Consolidation JSON was messy — running repair pass...', 'warn');
+      const repairPrompt = `Convert the following text into ONLY valid JSON. No markdown, no explanation, no comments, no trailing text.
+
+Required schema:
+{
+  "confirmed_series": [{"id":"slug","name":"...","description":"...","bookIds":["id1","id2"]}],
+  "confirmed_clusters": [{"id":"slug","name":"...","description":"...","type":"survey|deep-dive|biographical|chronological|thematic","bookIds":["id1","id2"]}],
+  "summary": "2-3 sentence description"
+}
+
+Text to repair:
+${extractJsonText(resp).slice(0, 12000)}`;
+      const repaired = await callClaude(repairPrompt, 2200);
+      localStorage.setItem('jjuPGRawConsolidationRepair', repaired);
+      result = parseJson(repaired);
+    }
+
+    if(result && (result.confirmed_series || result.confirmed_clusters)){
+      result.confirmed_series = Array.isArray(result.confirmed_series) ? result.confirmed_series : [];
+      result.confirmed_clusters = Array.isArray(result.confirmed_clusters) ? result.confirmed_clusters : [];
+      libraryMap = result;
+      log('mapLog',`✅ Map complete: ${result.confirmed_series.length} series, ${result.confirmed_clusters.length} clusters`,'ok');
+      log('mapLog',result.summary||'','dim');
+      renderMapSummary();
+      setNavState('map','done');
+    } else {
+      log('mapLog','⚠ Could not parse consolidation result. Building fallback map from batch results instead...', 'warn');
+      libraryMap = fallbackMapFromBatches(mapData);
+      localStorage.setItem('jjuPGMap', JSON.stringify(libraryMap));
+      log('mapLog',`✅ Fallback map complete: ${libraryMap.confirmed_series.length} series, ${libraryMap.confirmed_clusters.length} clusters`, 'ok');
+      log('mapLog','Raw consolidation response was saved as jjuPGRawConsolidation for debugging, but Phase 2 is usable now.', 'dim');
+      renderMapSummary();
+      setNavState('map','done');
+    }
+  }catch(err){
+    log('mapLog',`✗ Consolidation error: ${err.message}`,'err');
+  }
+
+  setProgress('mapProgBar','mapProgLabel',batches.length+1,batches.length+1,'Done!');
+  saveState();
+  document.getElementById('runMapBtn').disabled = false;
+  document.getElementById('stopMapBtn').style.display = 'none';
+}
+
+
+function normalizeBookIds(list) {
+  const valid = new Set(books.map(b => b.id));
+  return [...new Set((list || [])
+    .map(x => String(x || '').trim())
+    .filter(id => valid.has(id)))];
+}
+
+function fallbackMapFromBatches(mapData) {
+  const seriesByName = new Map();
+  const clustersByName = new Map();
+
+  for (const s of mapData.series || []) {
+    const name = String(s.name || s.theme || 'Untitled Series').trim();
+    const key = slug(name) || 'series-' + seriesByName.size;
+    const ids = normalizeBookIds(s.bookIds || s.books || []);
+    if (ids.length < 2) continue;
+    const existing = seriesByName.get(key) || { id: key, name, description: '', bookIds: [] };
+    existing.bookIds = normalizeBookIds([...existing.bookIds, ...ids]);
+    existing.description = existing.description || s.rationale || `A connected reading sequence around ${name}.`;
+    seriesByName.set(key, existing);
+  }
+
+  for (const c of mapData.clusters || []) {
+    const name = String(c.name || c.theme || 'Untitled Path').trim();
+    const key = slug(name) || 'cluster-' + clustersByName.size;
+    const ids = normalizeBookIds(c.bookIds || c.books || []);
+    if (ids.length < 2) continue;
+    const type = ['survey','deep-dive','biographical','chronological','thematic'].includes(c.type) ? c.type : 'thematic';
+    const existing = clustersByName.get(key) || { id: key, name, description: '', type, bookIds: [] };
+    existing.bookIds = normalizeBookIds([...existing.bookIds, ...ids]);
+    existing.description = existing.description || c.rationale || `A guided reading path around ${name}.`;
+    existing.type = existing.type || type;
+    clustersByName.set(key, existing);
+  }
+
+  let confirmed_series = [...seriesByName.values()]
+    .filter(x => x.bookIds.length >= 2)
+    .sort((a,b) => b.bookIds.length - a.bookIds.length)
+    .slice(0, 35);
+
+  let confirmed_clusters = [...clustersByName.values()]
+    .filter(x => x.bookIds.length >= 2)
+    .sort((a,b) => b.bookIds.length - a.bookIds.length)
+    .slice(0, 60);
+
+  return {
+    confirmed_series,
+    confirmed_clusters,
+    summary: `Fallback map built from successful batch results: ${confirmed_series.length} series and ${confirmed_clusters.length} clusters. Consolidation failed, but the batch intelligence was preserved instead of thrown away.`
+  };
+}
+
+function renderMapSummary() {
+  if(!libraryMap) return;
+  const el = document.getElementById('mapSummary');
+  const content = document.getElementById('mapSummaryContent');
+  el.style.display = 'block';
+  content.innerHTML = `
+    <div class="stats-row">
+      <div class="stat"><strong>${libraryMap.confirmed_series?.length||0}</strong><span>series</span></div>
+      <div class="stat"><strong>${libraryMap.confirmed_clusters?.length||0}</strong><span>clusters</span></div>
+    </div>
+    ${libraryMap.summary ? `<p style="font-size:13px;color:var(--text2);margin-top:10px;font-style:italic;">"${libraryMap.summary}"</p>` : ''}
+  `;
+}
+
+// ═══════════════════════════════════════════════════════
+// PHASE 3: GENERATE
+// ═══════════════════════════════════════════════════════
+async function runGenerate() {
+  if(!libraryMap){ alert('Run Phase 2 first to map the library structure.'); return; }
+
+  stopFlag = false;
+  document.getElementById('runGenBtn').disabled = true;
+  document.getElementById('stopGenBtn').style.display = 'inline-flex';
+  document.getElementById('genStats').style.display = 'flex';
+  document.getElementById('genProgressWrap').style.display = 'block';
+  document.getElementById('genLog').innerHTML = '';
+  setNavState('generate','running');
+
+  const genSeries = document.getElementById('genSeries').checked;
+  const genSurvey = document.getElementById('genSurvey').checked;
+  const genDeep = document.getElementById('genDeep').checked;
+  const genBio = document.getElementById('genBio').checked;
+  const genChrono = document.getElementById('genChrono').checked;
+  const genThematic = document.getElementById('genThematic').checked;
+
+  const allTitles = books.map(b=>`${b.id}: ${b.title||b.id}${b.series?` [${b.series}]`:''}`).join('\n');
+  const existingSeries = generatedData.series.map(s=>s.id);
+  const existingPaths = generatedData.paths.map(p=>p.id);
+
+  let seriesGenerated = 0, pathsGenerated = 0, totalBooks = 0;
+
+  // ── GENERATE SERIES ──
+  if(genSeries && libraryMap.confirmed_series?.length){
+    const toGen = libraryMap.confirmed_series.filter(s => !existingSeries.includes(s.id));
+    log('genLog', `Generating ${toGen.length} series...`, 'info');
+
+    for(let i=0;i<toGen.length;i++){
+      if(stopFlag) break;
+      const s = toGen[i];
+      setProgress('genProgBar','genProgLabel',i, toGen.length, s.name);
+
+      // Build profile context for these books
+      const bookContext = (s.bookIds||[]).slice(0,20).map(id=>{
+        const p = bookProfiles[id];
+        const book = books.find(b=>b.id===id);
+        if(!p&&!book) return null;
+        return `${id}: ${book?.title||id}\n  TOC: ${p?.tocTitles?.slice(0,5).join(', ')||'(none)'}\n  Sample: ${p?.bodyText?.slice(0,150)||'(no text)'}`;
+      }).filter(Boolean).join('\n\n');
+
+      const prompt = `You are building a reading order for a series in JJ University library.
+
+Series: "${s.name}"
+Description hint: ${s.description||''}
+
+Books in this series (with content):
+${bookContext}
+
+All library books for reference:
+${allTitles}
+
+Create the definitive reading order for this series. Pick the right books (use book IDs from the library — only include ones that genuinely belong), put them in the best reading order, and write a brief note for each explaining why it's at that position and what it adds.
+
+Return ONLY valid JSON. No markdown. No explanation. No comments. No trailing text. The first character must be { and the last character must be }.:
+{
+  "id": "${s.id||slug(s.name)}",
+  "title": "${s.name}",
+  "description": "One compelling sentence about this series.",
+  "books": [
+    {"id": "book-id", "order": 1, "note": "Why start here — what it establishes."}
+  ]
+}`;
+
+      try{
+        const resp = await callClaude(prompt, 800);
+        const result = parseJson(resp);
+        if(result && Array.isArray(result.books) && result.books.length){
+          // Validate book IDs
+          result.books = result.books.filter(b=>books.some(bk=>bk.id===b.id));
+          result.type = 'series';
+          result.deleted = false;
+          // Merge: if already exists update, else add
+          const existing = generatedData.series.findIndex(x=>x.id===result.id);
+          if(existing>=0) generatedData.series[existing] = {...generatedData.series[existing], ...result};
+          else generatedData.series.push(result);
+          seriesGenerated++;
+          totalBooks += result.books.length;
+          log('genLog',`✓ Series: ${result.title} (${result.books.length} books)`,'ok');
+        }
+      }catch(err){
+        log('genLog',`✗ Series ${s.name}: ${err.message}`,'err');
+      }
+      setStat('gSeries',seriesGenerated);
+      setStat('gBooks',totalBooks);
+      saveState();
+      await sleep(350);
+    }
+  }
+
+  if(stopFlag){ finishGen(seriesGenerated, pathsGenerated, totalBooks); return; }
+
+  // ── GENERATE PATHS ──
+  const clusters = (libraryMap.confirmed_clusters||[]).filter(c=>{
+    if(!genSurvey && c.type==='survey') return false;
+    if(!genDeep && c.type==='deep-dive') return false;
+    if(!genBio && c.type==='biographical') return false;
+    if(!genChrono && c.type==='chronological') return false;
+    if(!genThematic && c.type==='thematic') return false;
+    return !existingPaths.includes(c.id);
+  });
+
+  log('genLog', `Generating ${clusters.length} paths...`, 'info');
+
+  for(let i=0;i<clusters.length;i++){
+    if(stopFlag) break;
+    const c = clusters[i];
+    setProgress('genProgBar','genProgLabel',i,clusters.length,c.name);
+
+    const bookContext = (c.bookIds||[]).slice(0,20).map(id=>{
+      const p = bookProfiles[id];
+      const book = books.find(b=>b.id===id);
+      if(!p&&!book) return null;
+      return `${id}: ${book?.title||id}\n  TOC: ${p?.tocTitles?.slice(0,5).join(', ')||'(none)'}\n  Sample: ${p?.bodyText?.slice(0,150)||'(no text)'}`;
+    }).filter(Boolean).join('\n\n');
+
+    const typeGuidance = {
+      'survey': 'This is a broad survey path — books should give a wide overview of the topic, not deep expertise.',
+      'deep-dive': 'This is a deep-dive path — books should go progressively deeper into one subject.',
+      'biographical': 'This is a biographical path — books follow a person or closely connected figures through their arc.',
+      'chronological': 'This is a chronological path — books should be ordered by when events happened, telling a continuous story.',
+      'thematic': 'This is a thematic path — books share a deeper thread or idea that connects across different topics.'
+    }[c.type] || '';
+
+    const prompt = `You are building a reading path for JJ University library.
+
+Path: "${c.name}"
+Type: ${c.type}
+${typeGuidance}
+Description hint: ${c.description||''}
+
+Candidate books (with content):
+${bookContext}
+
+All library books for additional options:
+${allTitles}
+
+Build the best version of this reading path. You can add books from the full library that fit better than some candidates. Pick 5-10 books, put them in the right reading order, write a note for each explaining what it contributes to the path and what it builds toward.
+
+Return ONLY valid JSON. No markdown. No explanation. No comments. No trailing text. The first character must be { and the last character must be }.:
+{
+  "id": "${c.id||slug(c.name)}",
+  "title": "${c.name}",
+  "type": "${c.type}",
+  "description": "One sentence that makes someone want to follow this path.",
+  "books": [
+    {"id": "book-id", "order": 1, "note": "What this book does for the path."}
+  ]
+}`;
+
+    try{
+      const resp = await callClaude(prompt, 800);
+      const result = parseJson(resp);
+      if(result && Array.isArray(result.books) && result.books.length){
+        result.books = result.books.filter(b=>books.some(bk=>bk.id===b.id));
+        result.deleted = false;
+        const existing = generatedData.paths.findIndex(x=>x.id===result.id);
+        if(existing>=0) generatedData.paths[existing] = {...generatedData.paths[existing],...result};
+        else generatedData.paths.push(result);
+        pathsGenerated++;
+        totalBooks += result.books.length;
+        log('genLog',`✓ ${c.type}: ${result.title} (${result.books.length} books)`,'ok');
+      }
+    }catch(err){
+      log('genLog',`✗ Path ${c.name}: ${err.message}`,'err');
+    }
+    setStat('gPaths',pathsGenerated);
+    setStat('gBooks',totalBooks);
+    saveState();
+    await sleep(350);
+  }
+
+  finishGen(seriesGenerated, pathsGenerated, totalBooks);
+}
+
+function finishGen(series, paths, bookCount) {
+  setProgress('genProgBar','genProgLabel',1,1,'Done!');
+  log('genLog',`\n✅ Generated ${series} series and ${paths} paths (${bookCount} total book placements)`,'ok');
+  setNavState('generate','done');
+  saveState();
+  document.getElementById('runGenBtn').disabled = false;
+  document.getElementById('stopGenBtn').style.display = 'none';
+}
+
+// ═══════════════════════════════════════════════════════
+// REVIEW
+// ═══════════════════════════════════════════════════════
+function filterReview(type, btn) {
+  currentReviewFilter = type;
+  document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  renderReview();
+}
+
+function renderReview() {
+  const all = [...generatedData.series, ...generatedData.paths];
+  const filtered = all.filter(item=>{
+    if(currentReviewFilter === 'deleted') return item.deleted;
+    if(item.deleted) return false;
+    if(currentReviewFilter === 'all') return true;
+    return item.type === currentReviewFilter;
+  });
+
+  document.getElementById('reviewCount').textContent = `${filtered.length} shown`;
+
+  const grid = document.getElementById('reviewGrid');
+  if(!filtered.length){
+    grid.innerHTML = `<div style="color:var(--text3);font-size:13px;font-family:monospace;grid-column:1/-1;padding:20px 0;">No items here yet. Run the pipeline first.</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((item,idx)=>{
+    const isDeleted = item.deleted;
+    const typeBadge = {
+      series:'badge-series',survey:'badge-survey','deep-dive':'badge-deep',
+      biographical:'badge-bio',chronological:'badge-chrono',thematic:'badge-thematic'
+    }[item.type]||'badge-survey';
+
+    const typeLabel = item.type==='series'?'Series':item.type==='deep-dive'?'Deep Dive':
+      item.type==='survey'?'Survey':item.type==='biographical'?'Biography':
+      item.type==='chronological'?'Timeline':item.type==='thematic'?'Thematic':'Path';
+
+    const booksHtml = (item.books||[]).map((b,bi)=>{
+      const bookData = books.find(bk=>bk.id===b.id);
+      return `
+        <div class="book-row" id="br-${escA(item.id)}-${bi}">
+          <span class="book-num">${bi+1}</span>
+          <img class="book-cover-thumb" src="/covers/${bookData?.coverFile||b.id+'.jpg'}" alt="" onerror="this.style.background='#222';this.src=''" />
+          <div class="book-row-info">
+            <div class="book-row-title">${bookData?.title||b.id}</div>
+            <textarea class="book-row-note" onchange="updateBookNote('${esc(item.id)}','${esc(item.type==='series'?'series':'path')}',${bi},this.value)">${escA(b.note||'')}</textarea>
+          </div>
+          <div class="book-row-actions">
+            ${bi>0?`<button class="icon-btn" title="Move up" onclick="moveBook('${esc(item.id)}','${esc(item.type==='series'?'series':'path')}',${bi},-1)">↑</button>`:''}
+            ${bi<(item.books.length-1)?`<button class="icon-btn" title="Move down" onclick="moveBook('${esc(item.id)}','${esc(item.type==='series'?'series':'path')}',${bi},1)">↓</button>`:''}
+            <button class="icon-btn del" title="Remove book" onclick="removeBook('${esc(item.id)}','${esc(item.type==='series'?'series':'path')}',${bi})">×</button>
+          </div>
+        </div>`;
+    }).join('');
+
+    const collection = item.type==='series' ? 'series' : 'path';
+
+    return `
+      <div class="path-card ${isDeleted?'deleted':''} ${item.type==='series'?'series-card':'path-card-inner'}" id="pc-${escA(item.id)}">
+        <div class="path-card-header">
+          <span class="path-type-badge ${typeBadge}">${typeLabel}</span>
+          <div class="path-title-wrap">
+            <input class="path-title-input" value="${escA(item.title)}" onchange="updatePathField('${esc(item.id)}','${collection}','title',this.value)" />
+            <textarea class="path-desc-input" onchange="updatePathField('${esc(item.id)}','${collection}','description',this.value)">${escA(item.description||'')}</textarea>
+          </div>
+        </div>
+        <div class="path-card-body">${booksHtml}</div>
+        <div class="path-card-footer">
+          <span class="path-count">${item.books?.length||0} books</span>
+          <div style="display:flex;gap:6px;">
+            ${isDeleted
+              ? `<button class="btn btn-ghost btn-sm" onclick="restoreItem('${esc(item.id)}','${collection}')">Restore</button>`
+              : `<button class="btn btn-red btn-sm" onclick="deleteItem('${esc(item.id)}','${collection}')">Delete</button>`}
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function getCollection(collection, id) {
+  const arr = collection==='series' ? generatedData.series : generatedData.paths;
+  return arr.find(x=>x.id===id);
+}
+
+function updatePathField(id, collection, field, val) {
+  const item = getCollection(collection, id);
+  if(item){ item[field]=val; saveState(); }
+}
+
+function updateBookNote(id, collection, bookIdx, val) {
+  const item = getCollection(collection, id);
+  if(item && item.books[bookIdx]) { item.books[bookIdx].note=val; saveState(); }
+}
+
+function moveBook(id, collection, idx, dir) {
+  const item = getCollection(collection, id);
+  if(!item) return;
+  const newIdx = idx+dir;
+  if(newIdx<0||newIdx>=item.books.length) return;
+  [item.books[idx],item.books[newIdx]]=[item.books[newIdx],item.books[idx]];
+  item.books.forEach((b,i)=>b.order=i+1);
+  saveState(); renderReview();
+}
+
+function removeBook(id, collection, idx) {
+  const item = getCollection(collection, id);
+  if(!item) return;
+  item.books.splice(idx,1);
+  item.books.forEach((b,i)=>b.order=i+1);
+  saveState(); renderReview();
+}
+
+function deleteItem(id, collection) {
+  const item = getCollection(collection, id);
+  if(item){ item.deleted=true; saveState(); renderReview(); }
+}
+
+function restoreItem(id, collection) {
+  const item = getCollection(collection, id);
+  if(item){ item.deleted=false; saveState(); renderReview(); }
+}
+
+function addPath() {
+  const title = prompt('Path title:');
+  if(!title) return;
+  const type = prompt('Type (series/survey/deep-dive/biographical/chronological/thematic):','thematic');
+  const newPath = {
+    id: slug(title) + '-' + Date.now(),
+    title, type: type||'thematic',
+    description: '', books: [], deleted: false
+  };
+  if(type==='series') generatedData.series.push(newPath);
+  else generatedData.paths.push(newPath);
+  saveState(); renderReview();
+}
+
+// ═══════════════════════════════════════════════════════
+// EXPORT
+// ═══════════════════════════════════════════════════════
+function getExportData() {
+  return {
+    generated: new Date().toISOString(),
+    series: generatedData.series.filter(s=>!s.deleted).map(({deleted,...rest})=>rest),
+    paths: generatedData.paths.filter(p=>!p.deleted).map(({deleted,...rest})=>rest)
+  };
+}
+
+function refreshExport() {
+  const data = getExportData();
+  const serCount = data.series.length;
+  const pathCount = data.paths.length;
+  const bookPlacements = [...data.series,...data.paths].reduce((sum,x)=>sum+(x.books?.length||0),0);
+
+  document.getElementById('exportSummary').textContent =
+    `${serCount} series · ${pathCount} paths · ${bookPlacements} total book placements · ready to export`;
+
+  const preview = JSON.stringify(data, null, 2);
+  document.getElementById('exportPreview').textContent = preview.slice(0, 3000) + (preview.length > 3000 ? '\n\n... (truncated in preview)' : '');
+}
+
+function downloadJson() {
+  const data = getExportData();
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href=url; a.download='paths.json'; a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ═══════════════════════════════════════════════════════
+// FOLDER / JSON LOADING
+// ═══════════════════════════════════════════════════════
+async function verifyPermission(handle) {
+  if(await handle.queryPermission({})==='granted') return true;
+  if(await handle.requestPermission({})==='granted') return true;
+  return false;
+}
+
+async function tryAutoLoadFolders() {
+  try{
+    const bh=await dbGet('pgBooksFolder');
+    if(bh&&await verifyPermission(bh)){booksFolderHandle=bh;document.getElementById('booksFolderLabel').textContent='✓ '+bh.name;}
+  }catch{}
+  try{
+    const ch=await dbGet('pgCoversFolder');
+    if(ch&&await verifyPermission(ch)){coversFolderHandle=ch;document.getElementById('coversFolderLabel').textContent='✓ '+ch.name;}
+  }catch{}
+}
+
+function updateJsonStats() {
+  const el = document.getElementById('jsonStats');
+  if(!books.length){ el.style.display='none'; return; }
+  const goldCount = books.filter(b=>b.gold).length;
+  const seriesCount = new Set(books.map(b=>b.series).filter(Boolean)).size;
+  el.style.display = 'flex';
+  el.innerHTML = `
+    <div class="stat"><strong>${books.length}</strong><span>books</span></div>
+    <div class="stat"><strong>${goldCount}</strong><span>gold</span></div>
+    <div class="stat"><strong>${seriesCount}</strong><span>series</span></div>
+  `;
+  updateSidebar();
+}
+
+// ═══════════════════════════════════════════════════════
+// EVENT LISTENERS
+// ═══════════════════════════════════════════════════════
+document.getElementById('chooseBooksFolderBtn').addEventListener('click', async()=>{
+  if(!window.showDirectoryPicker){alert('Use Chrome or Edge.');return;}
+  try{
+    booksFolderHandle = await window.showDirectoryPicker();
+    if(!await verifyPermission(booksFolderHandle)) return;
+    await dbSet('pgBooksFolder', booksFolderHandle);
+    document.getElementById('booksFolderLabel').textContent = '✓ ' + booksFolderHandle.name;
+  }catch{}
+});
+
+document.getElementById('chooseCoversFolderBtn').addEventListener('click', async()=>{
+  if(!window.showDirectoryPicker){alert('Use Chrome or Edge.');return;}
+  try{
+    coversFolderHandle = await window.showDirectoryPicker();
+    if(!await verifyPermission(coversFolderHandle)) return;
+    await dbSet('pgCoversFolder', coversFolderHandle);
+    document.getElementById('coversFolderLabel').textContent = '✓ ' + coversFolderHandle.name;
+  }catch{}
+});
+
+document.getElementById('importJsonBtn').addEventListener('click', ()=>document.getElementById('jsonFileInput').click());
+
+document.getElementById('jsonFileInput').addEventListener('change', e=>{
+  const file = e.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    try{
+      const data = JSON.parse(reader.result);
+      books = (Array.isArray(data)?data:data.books||[]).map(b=>({
+        id: String(b.id||'').toLowerCase().trim(),
+        title: b.title||b.id||'',
+        series: b.series||'',
+        gold: Boolean(b.gold),
+        description: b.description||'',
+        tags: b.tags||[],
+        coverFile: b.coverFile||b.cover||''
+      }));
+      document.getElementById('jsonLabel').textContent = `✓ ${books.length} books loaded`;
+      updateJsonStats();
+      saveState();
+    }catch(err){alert('Could not parse JSON: '+err.message);}
+  };
+  reader.readAsText(file);
+});
+
+document.getElementById('saveKeyBtn').addEventListener('click',()=>{
+  localStorage.setItem('jjuPGKey', document.getElementById('apiKeyInput').value.trim());
+  document.getElementById('saveKeyBtn').textContent = 'Saved ✓';
+  setTimeout(()=>document.getElementById('saveKeyBtn').textContent='Save',1500);
+});
+
+document.getElementById('saveEndpointBtn')?.addEventListener('click',()=>{
+  localStorage.setItem('jjuPGEndpoint', getApiEndpoint());
+  document.getElementById('saveEndpointBtn').textContent = 'Saved ✓';
+  setTimeout(()=>document.getElementById('saveEndpointBtn').textContent='Save Endpoint',1500);
+});
+
+document.getElementById('clearEndpointBtn')?.addEventListener('click',()=>{
+  localStorage.removeItem('jjuPGEndpoint');
+  if(document.getElementById('apiEndpointInput')) document.getElementById('apiEndpointInput').value = '';
+  document.getElementById('clearEndpointBtn').textContent = 'Direct ✓';
+  setTimeout(()=>document.getElementById('clearEndpointBtn').textContent='Use Direct',1500);
+});
+
+document.getElementById('runReadBtn').addEventListener('click', runRead);
+document.getElementById('stopReadBtn').addEventListener('click', ()=>stopFlag=true);
+document.getElementById('loadSavedProfilesBtn').addEventListener('click', ()=>{
+  try{
+    const p = localStorage.getItem('jjuPGProfiles');
+    if(p){ bookProfiles=JSON.parse(p); log('readLog',`Loaded ${Object.keys(bookProfiles).length} saved profiles.`,'ok'); setNavState('read','done'); updateSidebar(); }
+    else alert('No saved profiles found. Run Phase 1 first.');
+  }catch{ alert('Could not load saved profiles.'); }
+});
+
+document.getElementById('runMapBtn').addEventListener('click', runMap);
+document.getElementById('stopMapBtn').addEventListener('click', ()=>stopFlag=true);
+document.getElementById('loadSavedMapBtn').addEventListener('click', ()=>{
+  try{
+    const m = localStorage.getItem('jjuPGMap');
+    if(m){ libraryMap=JSON.parse(m); renderMapSummary(); log('mapLog','Loaded saved map.','ok'); setNavState('map','done'); }
+    else alert('No saved map found. Run Phase 2 first.');
+  }catch{ alert('Could not load saved map.'); }
+});
+
+document.getElementById('runGenBtn').addEventListener('click', runGenerate);
+document.getElementById('stopGenBtn').addEventListener('click', ()=>stopFlag=true);
+document.getElementById('rerunGenBtn').addEventListener('click', ()=>{ showPage('generate'); });
+document.getElementById('addPathBtn').addEventListener('click', addPath);
+document.getElementById('downloadBtn').addEventListener('click', downloadJson);
+document.getElementById('refreshExportBtn').addEventListener('click', refreshExport);
+
+function loadGithubSettings(){}
+</script>
+</body>
+</html>

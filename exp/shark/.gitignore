@@ -1,0 +1,10 @@
+frontend/node_modules/
+frontend/dist/
+.npm-cache/
+backend/.venv/
+backend/db/*.sqlite
+backend/db/*.sqlite-shm
+backend/db/*.sqlite-wal
+*.log
+__pycache__/
+*.pyc
